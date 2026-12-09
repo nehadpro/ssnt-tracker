@@ -341,6 +341,7 @@ const AR={
 "The list used when choosing a sponsor. Each company can have several contact people; pick one inside each sponsor deal.":"القائمة المستخدمة عند اختيار الراعي. يمكن لكل شركة أن تضم أكثر من شخص للتواصل، واختر أحدهم داخل كل صفقة رعاية.",
 "Speaker &amp; moderator honoraria":"مكافآت المتحدثين والمحاورين","Speaker & moderator honoraria":"مكافآت المتحدثين والمحاورين","Role":"الدور","Overdue: not transferred":"متأخرة: لم تُحوَّل","No virtual activities yet":"لا توجد أنشطة افتراضية بعد","Activity ":"النشاط",
 "Conference":"مؤتمر","End date (multi-day events)":"تاريخ الانتهاء (للفعاليات متعددة الأيام)","End date":"تاريخ الانتهاء","Add the 19 events from the 2027 roadmap":"إضافة الفعاليات الـ19 من خطة 2027",
+"Yes, replied with proposal":"نعم، ردّ بعرض سعر","Hotel replied with a proposal: review it and confirm the booking":"ردّ الفندق بعرض سعر: راجعه وأكّد الحجز","proposal":"ردّ بعرض سعر",
 "Connect to the Google Sheet":"الربط مع ملف Google Sheet","One-time setup on this device. After this, everything saves and syncs automatically.":"إعداد لمرة واحدة على هذا الجهاز، وبعدها يتم الحفظ والمزامنة تلقائيًا.",
 "Google Apps Script Web app URL":"رابط تطبيق الويب من Google Apps Script","Team password":"كلمة مرور الفريق","The first person to connect chooses it":"أول من يتصل يختارها","Connect":"اتصال","Connecting…":"جارٍ الاتصال…",
 "The URL is the one you copied when you deployed the connector (see the setup guide).":"الرابط هو الذي نسخته عند نشر الموصل (راجع دليل الإعداد).","Mr. Ezbon does not need the URL: send him the invite link from the tracker, and he only types the password.":"لا يحتاج أ. إزبون إلى الرابط: أرسل له رابط الدعوة من الصفحة، ويكتب كلمة المرور فقط.",
@@ -505,6 +506,7 @@ function steps(a){
  if(!isW){let hs,hn;
   if(!h.emailSent){hs="todo";hn="Send booking email to hotel"}
   else if(h.booked==="no"){hs="follow";hn="Hotel could not book: find another hotel"}
+  else if(h.booked==="proposal"){hs="follow";hn="Hotel replied with a proposal: review it and confirm the booking"}
   else if(h.booked!=="yes"){hs="follow";hn="Follow up hotel booking confirmation"}
   else if(h.payment==="done"){hs="done"}
   else{hs="wait";hn=h.payment==="pending"?"Hotel payment pending":"Transfer payment to hotel"}
@@ -662,7 +664,7 @@ function openA(id){const a=actOf(id);if(!a)return;openId=id;openDeal=null;sn=0;c
   <button class="btn" id="addSpk">+ Add speaker</button>`
  :hasSes(a)?SES.map(([k,l])=>`<h4 class="sh">${l}</h4><div class="g2">${F("Hospital",`sessions.${k}.hospital`)}${F("Topic (optional)",`sessions.${k}.title`)}${F("Speaker",`sessions.${k}.speaker`)}${F("Moderator",`sessions.${k}.moderator`)}</div>`).join("")
  :`<div class="g2">${F("Hospital / venue name","info.hospital")+F("Title / theme (optional)","info.title")+F("Speaker (optional)","info.speaker")+F("Moderator (optional)","info.moderator")}</div>`}</div>
- ${isW?"":`<div class="step">${stepH("Hotel","Hotel booking")}<div class="g2">${F("Hotel name","hotel.name","text",'list="hotels"')}<datalist id="hotels"><option value="Crowne Plaza RDC Hotel"></option></datalist>${S("Hotel reply","hotel.booked",[["pending","Waiting for reply"],["yes","Booked / confirmed"],["no","Not available"]])}</div>${C("Booking email sent to hotel","hotel.emailSent")}${S("Payment to hotel","hotel.payment",[["not","Not transferred yet"],["pending","Transfer pending"],["done","Transferred"]])}</div>
+ ${isW?"":`<div class="step">${stepH("Hotel","Hotel booking")}<div class="g2">${F("Hotel name","hotel.name","text",'list="hotels"')}<datalist id="hotels"><option value="Crowne Plaza RDC Hotel"></option></datalist>${S("Hotel reply","hotel.booked",[["pending","Waiting for reply"],["proposal","Yes, replied with proposal"],["yes","Booked / confirmed"],["no","Not available"]])}</div>${C("Booking email sent to hotel","hotel.emailSent")}${S("Payment to hotel","hotel.payment",[["not","Not transferred yet"],["pending","Transfer pending"],["done","Transferred"]])}</div>
  <div class="step">${stepH("SCEGA","SCEGA approval")}${C("Applied for SCEGA approval","scega.applied")}<div class="g2">${S("Approval status","scega.status",[["pending","Pending"],["approved","Approved"],["rejected","Rejected / returned"]])}${F("Reference no. (optional)","scega.ref")}</div></div>`}
  <div class="step">${stepH("Poster","Poster")}${C("Poster designed and ready","poster.ready")}</div>
  <div class="step">${stepH("CME","CME hours (Saudi Commission)")}${C("Applied on the Saudi Commission platform","cme.applied")}<div class="g2">${S("Application status","cme.status",[["pending","Pending"],["approved","Approved"],["rejected","Rejected / returned"]])}${F("CME hours","cme.hours","number",'min="0" step="0.5"')}</div></div>
