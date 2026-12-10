@@ -199,6 +199,18 @@ table.ck2{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 40px}
 .ck2 th{background:var(--ink);color:var(--bg);font-weight:600}
 .ck2 td:nth-child(-n+3){text-align:left}
 .ropt{background:var(--pan);border-radius:8px;padding:12px 16px;margin:6px 0 10px}.ropt b{font-size:15px}.rg{display:flex;flex-wrap:wrap;gap:4px 22px}.rg .ck{min-height:38px;font-size:15px}
+.pkA{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:4px 10px}.pkA .ck{min-height:36px;font-size:14px}
+.pkS{display:grid;grid-template-columns:minmax(0,1fr) 120px auto 40px;gap:8px;align-items:center;margin-bottom:8px}.pkS select,.pkS input{min-height:42px;font-size:16px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--card)}.pkS .btn{min-height:42px;padding:0}
+.pkT{border-collapse:collapse;font-size:14px}.pkT th,.pkT td{border:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}.pkT thead th{background:var(--pan)}.pkT tbody th{text-align:start}
+.pkT select{min-height:38px;font-size:14px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.rlS{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:2px 6px;background:var(--pan);min-height:30px}
+#pvw{position:fixed;inset:0;z-index:40;background:rgba(16,25,30,.75);overflow:auto;padding:0 12px 30px}
+.pvbar{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1123px;margin:0 auto 14px;padding:12px 16px;color:#fff;background:#10191e;border-radius:0 0 10px 10px}.pvbar .btn{color:#121212;background:#fff;border-color:#fff}.pvbar .btn.pri{background:#e3120b;border-color:#e3120b;color:#fff}.pvbar b{font-size:18px}.pvn{color:#c9d3d9;font-size:14px;flex:1}
+.paper{background:#fff;color:#121212;width:min(1123px,100%);min-height:794px;margin:0 auto;padding:36px 42px;box-shadow:0 10px 40px rgba(0,0,0,.4);font:13px/1.45 Arial,"IBM Plex Sans Arabic",sans-serif;color-scheme:light}
+.paper .pbrand{font-weight:bold;color:#e3120b;margin:0}.paper h2{font:bold 24px Arial,"IBM Plex Sans Arabic",sans-serif;margin:0 0 4px;color:#121212}.paper h3{font:bold 15px Arial,"IBM Plex Sans Arabic",sans-serif;color:#121212}.paper .note{color:#5b6770;font-size:12px}
+.paper .cols{gap:12px;margin:14px 0}.paper .col{background:#e3ecf0;border-radius:0;padding:10px 12px}.paper .col ul{font-size:12px}.paper .r h3{color:#e3120b}.paper .w h3{color:#a86a00}.paper .d h3{color:#1d7a46}
+.paper .scroll{overflow:visible}.paper .ck2{font-size:11px;margin:6px 0 18px;width:100%}.paper .ck2 th,.paper .ck2 td{border:1px solid #bbb;padding:4px 6px;white-space:normal;color:#121212}.paper .ck2 th{background:#1f3864;color:#fff}
+.paper .s-done{color:#1d7a46!important}.paper .s-follow{color:#e3120b!important}.paper .s-wait{color:#a86a00!important}.paper .s-todo{color:#777!important}
 .s-done{color:var(--ok);font-weight:600}.s-follow{color:var(--red);font-weight:600}.s-wait{color:var(--wait);font-weight:600}.s-todo{color:var(--mut)}
 </style>
 <section class="wrap rep" id="rep"></section>
@@ -345,6 +357,12 @@ const AR={
 "Conference":"مؤتمر","End date (multi-day events)":"تاريخ الانتهاء (للفعاليات متعددة الأيام)","End date":"تاريخ الانتهاء","Add the 19 events from the 2027 roadmap":"إضافة الفعاليات الـ19 من خطة 2027",
 "Yes, replied with proposal":"نعم، ردّ بعرض سعر","Hotel replied with a proposal: review it and confirm the booking":"ردّ الفندق بعرض سعر: راجعه وأكّد الحجز","proposal":"ردّ بعرض سعر",
 "Show in the report and the printout":"ما يظهر في التقرير وفي الطباعة","Activities table":"جدول الأنشطة","Choose at least one status to show.":"اختر حالة واحدة على الأقل لعرضها.",
+"Shared sponsorship":"رعاية مشتركة","Choose the activities and the sponsors, then decide how each sponsor takes part in each activity: giving the talk or logo only. Each sponsor pays once for the whole package.":"اختر الأنشطة والرعاة، ثم حدّد مشاركة كل راعٍ في كل نشاط: محاضرة أو شعار فقط. يدفع كل راعٍ مرة واحدة عن الباقة كلها.",
+"Activities in this package":"الأنشطة في هذه الباقة","One activity is fine too, for example two sponsors sharing the same RNC.":"يمكن اختيار نشاط واحد فقط، مثل راعيين يشتركان في نشاط RNC نفسه.","+ Add sponsor":"+ إضافة راعٍ","Remove sponsor":"إزالة الراعي",
+"Participation in each activity":"المشاركة في كل نشاط","You decide: a sponsor can give the talk, or appear with its logo only. Several sponsors can all be logo-only.":"أنت من يحدد: يمكن للراعي تقديم محاضرة أو المشاركة بالشعار فقط، ويمكن أن يكون كل الرعاة بالشعار فقط.",
+"Choose at least one activity above.":"اختر نشاطًا واحدًا على الأقل.","Save":"حفظ","Choose at least one activity.":"اختر نشاطًا واحدًا على الأقل.","Choose at least one sponsor.":"اختر راعيًا واحدًا على الأقل.","Each company can appear only once.":"لا يمكن تكرار الشركة نفسها.",
+"+ Several sponsors / shared package":"+ أكثر من راعٍ / باقة مشتركة","Set each sponsor's participation: giving the talk or logo only.":"حدّد مشاركة كل راعٍ: محاضرة أو شعار فقط.","SAR":"ريال",
+"Print preview":"معاينة الطباعة","A4 landscape":"A4 بالعرض","Close":"إغلاق",
 "Connect to the Google Sheet":"الربط مع ملف Google Sheet","One-time setup on this device. After this, everything saves and syncs automatically.":"إعداد لمرة واحدة على هذا الجهاز، وبعدها يتم الحفظ والمزامنة تلقائيًا.",
 "Google Apps Script Web app URL":"رابط تطبيق الويب من Google Apps Script","Team password":"كلمة مرور الفريق","The first person to connect chooses it":"أول من يتصل يختارها","Connect":"اتصال","Connecting…":"جارٍ الاتصال…",
 "The URL is the one you copied when you deployed the connector (see the setup guide).":"الرابط هو الذي نسخته عند نشر الموصل (راجع دليل الإعداد).","Mr. Ezbon does not need the URL: send him the invite link from the tracker, and he only types the password.":"لا يحتاج أ. إزبون إلى الرابط: أرسل له رابط الدعوة من الصفحة، ويكتب كلمة المرور فقط.",
@@ -369,6 +387,8 @@ const pl=(n,one,many)=>+n===1?one:`${n} ${many}`;
 const PAT=[
  [/^(\d+) saved contacts?…$/,m=>`${m[1]} ${m[1]==="1"?"جهة اتصال محفوظة":"جهات اتصال محفوظة"}…`],
  [/^(\d+) transferred · (\d+) pending · (\d+) overdue$/,m=>`${m[1]} تم تحويلها · ${m[2]} معلّقة · ${m[3]} متأخرة`],
+ [/^Amount for the whole package\. Leave empty to use ([\d,]+) SAR\. Missing a company\? Add it under Sponsor companies\.$/,m=>`المبلغ عن الباقة كلها. اتركه فارغًا ليُستخدم ${m[1]} ريال. هل تنقص شركة؟ أضفها من «الشركات الراعية».`],
+ [/^Sponsor (\d+)$/,m=>`الراعي ${m[1]}`],
  [/^Connected to the Google Sheet · last sync (.+)$/,m=>`متصل بملف Google Sheet · آخر مزامنة ${m[1]}`],
  [/^Connected to the Google Sheet · (\d+) change\(s\) waiting to sync$/,m=>`متصل بملف Google Sheet · ${m[1]} تغييرات بانتظار المزامنة`],
  [/^Offline: (\d+) change\(s\) will be sent automatically when the connection is back\.$/,m=>`غير متصل: سيتم إرسال ${m[1]} تغييرات تلقائيًا عند عودة الاتصال.`],
@@ -498,9 +518,7 @@ function steps(a){
  const sp=dealsOf(a);
  if(!sp.length)out.push({k:"Sponsor",st:"todo",nx:"Find a sponsor"});
  else{const s=agg(sp,0);const talks=sp.filter(x=>x.role==="talk").length;
-  if(s.st==="done"&&talks===0)out.push({k:"Sponsor",st:"wait",nx:"Choose which sponsor gives the talk"});
-  else if(talks>1)out.push({k:"Sponsor",st:"follow",nx:"Only one sponsor can give the talk: fix the roles"});
-  else out.push({k:"Sponsor",st:s.st,nx:s.nx})}
+  out.push({k:"Sponsor",st:s.st,nx:s.nx})}
  const g=agg(sp,1);out.push(g?{k:"Agreement",st:g.st,nx:g.nx}:{k:"Agreement",st:"todo",nx:"Sign the sponsorship agreement"});
  let need,miss;
  if(isW){need=["lecture title","speaker","moderator"];miss=[];if(!i.title.trim())miss.push("lecture title");if(!spkNames(a).length)miss.push("speaker");else if(i.speakers.some(x=>!x.name.trim()))miss.push("remaining speaker names");if(!i.moderator.trim())miss.push("moderator")}
@@ -562,7 +580,7 @@ function merge(cn,cur,fresh){const pend=new Set(Object.keys(timers).filter(k=>k.
   $("#sync").textContent="Connected to the Google Sheet · up to date";$("#sync").className="note";render()},fail);
  cols.deals.onSnapshot(sn=>{D=merge("deals",D,rd(sn).map(fillD));render()},()=>{});
  cdoc=db.collection("settings").doc("companies");
- cdoc.onSnapshot(sn=>{const v=sn.exists&&sn.data().list;if(Array.isArray(v))CO=JSON.parse(JSON.stringify(v)).map(coNorm);if($("#cosL")&&!$("#cosL").contains(document.activeElement))drawCos()},()=>{});
+ cdoc.onSnapshot(sn=>{if($("#cosL")||coT)return;const v=sn.exists&&sn.data().list;if(Array.isArray(v))CO=JSON.parse(JSON.stringify(v)).map(coNorm)},()=>{});
  tdoc=db.collection("settings").doc("types");
  tdoc.onSnapshot(sn=>{const v=sn.exists&&sn.data().list;if(Array.isArray(v)&&v.length)TY=JSON.parse(JSON.stringify(v));typeBar();render()},()=>{})})();
 
@@ -581,7 +599,8 @@ function openTypes(){openId=null;openDeal=null;const used=t=>A.filter(a=>a.type=
  document.getElementById("dw").classList.add("open");$("#ntN").focus()}
 $("#bTypes").onclick=openTypes;
 let coT=null;
-function saveCos(){clearTimeout(coT);coT=setTimeout(()=>{if(cdoc)cdoc.set({list:CO}).catch(()=>{});else try{localStorage.setItem("ssnt-cos",JSON.stringify(CO))}catch(e){}},500)}
+function flushCos(){clearTimeout(coT);coT=null;const data=JSON.parse(JSON.stringify(CO));if(cdoc)cdoc.set({list:data}).catch(()=>{});else try{localStorage.setItem("ssnt-cos",JSON.stringify(data))}catch(e){}}
+function saveCos(){clearTimeout(coT);coT=setTimeout(flushCos,500)}
 function drawCos(){const used=n=>D.filter(d=>d.company===n).length;
  $("#cosL").innerHTML=CO.map((c,i)=>`<li class="co"><div class="coh"><b>${esc(c.name)}</b><small>${used(c.name)} deal${used(c.name)===1?"":"s"}</small><button class="btn rm-c" data-i="${i}" ${used(c.name)?'disabled title="Used in a sponsor deal"':""}>Remove</button></div>
   ${c.contacts.map((x,j)=>`<div class="ct"><div class="g4"><input data-i="${i}" data-j="${j}" data-k="name" placeholder="Contact person" value="${esc(x.name)}"><input data-i="${i}" data-j="${j}" data-k="title" placeholder="Position" value="${esc(x.title)}"><input data-i="${i}" data-j="${j}" data-k="email" type="email" placeholder="Email" value="${esc(x.email)}"><input data-i="${i}" data-j="${j}" data-k="phone" type="tel" placeholder="Mobile" value="${esc(x.phone)}"></div><button class="btn rm-ct" data-i="${i}" data-j="${j}" aria-label="Remove contact">×</button></div>`).join("")}
@@ -650,7 +669,7 @@ function head(a){if(!a.id||!$("#dhh"))return;const s=status(a),d=pd(a.date);$("#
  s.steps.forEach(x=>{const e=document.getElementById("em-"+x.k);if(e){e.className=x.st==="todo"?"":x.st;e.textContent=BADGE[x.st]}});
  const sl=$("#spL");if(sl)sl.innerHTML=spCards(a);const ag=$("#agL");if(ag)ag.innerHTML=agLines(a)}
 function spCards(a){const sp=dealsOf(a);if(!sp.length)return`<p class="hint">No sponsor linked yet.</p>`;
- return sp.map(({d,role})=>{const ds=dealStatus(d),others=d.items.length-1;return`<div class="spc ${role}"><div><b>${esc(d.company)||"Unnamed sponsor"}</b> <span class="rl">${role==="talk"?"Gives the talk":"Logo only"}</span><br><small>${d.amount?sar(d.amount):"Amount not set"}${others?` · package covering ${d.items.length} activities`:""}</small><br><span class="nx ${ds.st}" style="font-size:13px">${esc(ds.st==="done"?"Confirmed, agreement signed, paid":ds.nx)}</span></div><div class="spb"><button class="btn" data-deal="${esc(d.id)}">Open</button><button class="btn rmv" data-rm="${esc(d.id)}" title="${others?"Remove this sponsor from this activity only":"Delete this sponsor"}">Remove</button></div></div>`}).join("")}
+ return sp.map(({d,role})=>{const ds=dealStatus(d),others=d.items.length-1;return`<div class="spc ${role}"><div><b>${esc(d.company)||"Unnamed sponsor"}</b> <select class="rlS" data-rl="${esc(d.id)}"><option value="talk" ${role==="talk"?"selected":""}>Gives the talk</option><option value="logo" ${role!=="talk"?"selected":""}>Logo only</option></select><br><small>${d.amount?sar(d.amount):"Amount not set"}${others?` · package covering ${d.items.length} activities`:""}</small><br><span class="nx ${ds.st}" style="font-size:13px">${esc(ds.st==="done"?"Confirmed, agreement signed, paid":ds.nx)}</span></div><div class="spb"><button class="btn" data-deal="${esc(d.id)}">Open</button><button class="btn rmv" data-rm="${esc(d.id)}" title="${others?"Remove this sponsor from this activity only":"Delete this sponsor"}">Remove</button></div></div>`}).join("")}
 function agLines(a){const sp=dealsOf(a);if(!sp.length)return`<p class="hint">Appears once a sponsor is linked.</p>`;
  return`<ul class="fu">`+sp.map(({d})=>`<li><b>${esc(d.company)||"Unnamed"}</b>Agreement ${d.agreement?"signed":"not signed"} · invoice ${d.invSent?"sent":d.invPrepared?"prepared, not sent":"not prepared"} · ${d.paid?"amount transferred":"not transferred yet"}</li>`).join("")+`</ul><p class="hint">Tick these inside each sponsor's deal (Open).</p>`}
 function openA(id){const a=actOf(id);if(!a)return;openId=id;openDeal=null;sn=0;const isW=isV(a);const topts=TY.map(t=>[esc(t.name),esc(t.full||t.name)]);if(!TY.some(t=>t.name===a.type))topts.push([esc(a.type),esc(a.type)]);
@@ -659,9 +678,9 @@ function openA(id){const a=actOf(id);if(!a)return;openId=id;openDeal=null;sn=0;c
  <div class="step"><h3>Activity</h3><div class="g2">${S("Activity type","type",topts)}${F("Date","date","date")}
  ${multiDay(a)?F("End date (multi-day events)","endDate","date"):""}${F("Time","time","time")}</div><p class="hint">${isW?"Virtual activity: no hotel, hospital or SCEGA steps.":"Physical activity: includes hospital / venue, hotel and SCEGA steps."}</p></div>
  <div class="step">${stepH("Sponsor","Sponsors")}<div id="spL"></div>
-  <div class="acts" style="margin-top:10px"><button class="btn" id="addS">+ Single sponsor</button><button class="btn" id="addP">+ Shared package (2–3 sponsors)</button></div>
+  <div class="acts" style="margin-top:10px"><button class="btn" id="addS">+ Single sponsor</button><button class="btn" id="addP">+ Several sponsors / shared package</button></div>
   ${linkable.length?`<div class="addfu"><select id="lnk" style="flex:1;min-height:42px;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:0 8px"><option value="">Link an existing sponsor deal…</option>${linkable.map(d=>`<option value="${esc(d.id)}">${esc(d.company||"Unnamed")} · ${d.items.length} activit${d.items.length===1?"y":"ies"}</option>`).join("")}</select><button class="btn" id="lnkB">Link</button></div>`:""}
-  <p class="hint">One sponsor gives the talk at each activity; any others share the logo only.</p></div>
+  <p class="hint">Set each sponsor's participation: giving the talk or logo only.</p></div>
  <div class="step">${stepH("Agreement","Agreement, invoice & payment")}<div id="agL"></div></div>
  <div class="step">${stepH("Activity data","Activity data")}${isW?`<div class="g2">${F("Lecture / webinar title","info.title")}${F("Moderator name","info.moderator")}</div>
   <h4 class="sh">Speakers</h4>${a.info.speakers.map((x,k)=>`<div class="spk"><span class="n">${k+1}</span><div class="g2">${F("Speaker name",`info.speakers.${k}.name`)}${F("Talk title (optional)",`info.speakers.${k}.title`)}</div>${a.info.speakers.length>1?`<button class="btn" data-rs="${k}" aria-label="Remove speaker">×</button>`:"<span></span>"}</div>`).join("")}
@@ -683,6 +702,7 @@ function openA(id){const a=actOf(id);if(!a)return;openId=id;openDeal=null;sn=0;c
   if(p==="hotel.booked"&&a.hotel.booked!=="pending"&&!a.hotel.emailSent){a.hotel.emailSent=true;setV("hotel.emailSent",true)}
   if(p==="scega.status"&&a.scega.status!=="pending"&&!a.scega.applied){a.scega.applied=true;setV("scega.applied",true)}
   if(p==="cme.status"&&a.cme.status!=="pending"&&!a.cme.applied){a.cme.applied=true;setV("cme.applied",true)}});
+ $("#spL").addEventListener("change",e=>{const s=e.target.closest("[data-rl]");if(!s)return;const d=D.find(x=>x.id===s.dataset.rl);const it=d&&d.items.find(i=>i.aid===a.id);if(it){it.role=s.value;saveD(d)}});
  $("#spL").addEventListener("click",e=>{const b=e.target.closest("[data-deal]");if(b){openD(b.dataset.deal,a.id);return}
   const r=e.target.closest("[data-rm]");if(!r)return;const d=D.find(x=>x.id===r.dataset.rm);if(!d)return;
   if(!r.dataset.arm){r.dataset.arm=1;r.textContent=d.items.length>1?"Remove from this activity?":"Delete sponsor?";r.classList.add("arm");return}
@@ -702,7 +722,7 @@ function dhead(d){if(!$("#dhh"))return;const s=dealStatus(d);$("#dhh").innerHTML
  s.steps.forEach((x,i)=>{const e=document.getElementById("em-d"+i);if(e){e.className=x.st==="todo"?"":x.st;e.textContent=BADGE[x.st]}})}
 function itemsHTML(d){const sorted=d.items.map(i=>({i,a:actOf(i.aid)})).filter(x=>x.a).sort((x,y)=>x.a.date.localeCompare(y.a.date));
  return sorted.map(({i,a})=>{const others=dealsOf(a).filter(x=>x.d.id!==d.id);const clash=i.role==="talk"&&others.some(x=>x.role==="talk");
-  return`<li class="it"><div><b>${esc(aDate(a))} · ${esc(a.type)}</b><br><small>${others.length?"With: "+esc(others.map(x=>(x.d.company||"Unnamed")+(x.role==="talk"?" (talk)":" (logo)")).join(", ")):"Only sponsor"}</small>${clash?'<br><small class="hint red">Another sponsor already gives the talk here</small>':""}</div>
+  return`<li class="it"><div><b>${esc(aDate(a))} · ${esc(a.type)}</b><br><small>${others.length?"With: "+esc(others.map(x=>(x.d.company||"Unnamed")+(x.role==="talk"?" (talk)":" (logo)")).join(", ")):"Only sponsor"}</small></div>
   <select data-role="${esc(a.id)}"><option value="talk" ${i.role==="talk"?"selected":""}>Gives the talk</option><option value="logo" ${i.role!=="talk"?"selected":""}>Logo only</option></select><button class="btn" data-un="${esc(a.id)}" aria-label="Remove">×</button></li>`}).join("")||`<li class="hint">No activities linked yet.</li>`}
 function openD(id,ret){const d=D.find(x=>x.id===id);if(!d)return;openDeal=id;openId=null;sn=0;
  const avail=A.filter(a=>!d.items.some(i=>i.aid===a.id)).sort((x,y)=>x.date.localeCompare(y.date));
@@ -762,39 +782,56 @@ function openD(id,ret){const d=D.find(x=>x.id===id);if(!d)return;openDeal=id;ope
  dhead(d);document.getElementById("dw").classList.add("open");$("#cls").focus()}
 
 // ---- shared package builder ----
-function openPkg(aid,seedId){const a=actOf(aid);openDeal=null;openId=null;const seed=D.find(x=>x.id===seedId);
- const same=A.filter(x=>x.type===a.type&&x.id!==a.id&&x.date>=a.date).sort((x,y)=>x.date.localeCompare(y.date));
+function openPkg(aid,seedId){openDeal=null;openId=null;const seed=D.find(x=>x.id===seedId);
  const allA=A.slice().sort((x,y)=>x.date.localeCompare(y.date));
- let n=seed&&seed.items.length===3?3:2;let keepA=null,keepN=null;
- const draw=()=>{let pick=[a.id,...same.slice(0,n-1).map(x=>x.id)];while(pick.length<n)pick.push("");
-  const seedNames=[seed?seed.company:""];if(keepA)pick=pick.map((p,k)=>keepA[k]||p);const nm=k=>(keepN&&keepN[k])||seedNames[k]||"";
-  $("#drawer").innerHTML=`<div class="dh"><div><h2>Shared sponsorship package</h2><p>Each sponsor pays once and covers every activity in the package. They take turns giving the talk; at the other activities they share the logo only.</p></div><button class="x" id="cls" aria-label="Close">×</button></div><div class="db">
+ const defAmt=n=>n>=3?60000:40000;
+ let acts=[aid];if(seed)for(const i of seed.items)if(!acts.includes(i.aid))acts.push(i.aid);
+ const ord=()=>acts.sort((x,y)=>(actOf(x)?.date||"").localeCompare(actOf(y)?.date||""));ord();
+ let sps=[];
+ if(seed)sps.push({company:seed.company,amount:seed.amount||"",roles:Object.fromEntries(seed.items.map(i=>[i.aid,i.role]))});
+ else for(const{d,role}of dealsOf(actOf(aid)))sps.push({company:d.company,amount:d.amount||"",roles:Object.fromEntries(d.items.map(i=>[i.aid,i.role])),dealId:d.id});
+ for(const p of sps)for(const id of Object.keys(p.roles))if(!acts.includes(id)&&actOf(id))acts.push(id);ord();
+ const initActs=acts.slice();
+ while(sps.length<2)sps.push({company:"",amount:"",roles:{}});
+ const fillRoles=()=>{sps.forEach((p,k)=>acts.forEach((id,j)=>{if(!p.roles[id])p.roles[id]=(k===j?"talk":"logo")}))};
+ const draw=()=>{fillRoles();const st=$("#drawer").scrollTop;const n=acts.length;
+  $("#drawer").innerHTML=`<div class="dh"><div><h2>Shared sponsorship</h2><p>Choose the activities and the sponsors, then decide how each sponsor takes part in each activity: giving the talk or logo only. Each sponsor pays once for the whole package.</p></div><button class="x" id="cls" aria-label="Close">×</button></div><div class="db">
   <p><button class="btn" id="back2">← Back to activity</button></p>
-  ${seed?`<p class="hint">Converting <b>${esc(seed.company||"this sponsor")}</b> from a single sponsorship. Its proposal, confirmation, agreement and payment progress is kept.</p>`:""}
-  <div class="step"><h3>Number of sponsors</h3><div class="seg" id="pn"><button data-v="2" class="${n===2?"on":""}">2 sponsors · 2 activities</button><button data-v="3" class="${n===3?"on":""}">3 sponsors · 3 activities</button></div></div>
-  <div class="step"><h3>Package</h3><div class="g2">
-   ${pick.map((id,k)=>`<label class="f">Activity ${k+1}<select class="pa">${allA.map(x=>`<option value="${esc(x.id)}" ${x.id===id?"selected":""}>${esc(aDate(x))} · ${esc(x.type)}</option>`).join("")}</select></label><label class="f">Sponsor giving the talk at activity ${k+1}<select class="ps">${coOpts(nm(k),false)}</select></label>`).join("")}
-   <label class="f">Amount per sponsor (SAR)<input id="pamt" type="number" min="0" step="1000" value="${n===2?40000:60000}"></label></div>
-   <p class="hint">Each sponsor gives the talk at their own activity and appears as logo-only at the other ${n-1}. Missing a company? Add it under Sponsor companies.</p>
-   <p><button class="btn pri" id="pgo">Save shared package</button> <span class="hint red" id="pm"></span></p></div></div>`;
+  <div class="step"><h3><span class="n">1</span>Activities in this package</h3><div class="pkA">${allA.map(x=>`<label class="ck"><input type="checkbox" data-pa="${esc(x.id)}" ${acts.includes(x.id)?"checked":""}>${esc(aDate(x))} · ${esc(x.type)}${x.info.title?" · "+esc(x.info.title):""}</label>`).join("")}</div>
+   <p class="hint">One activity is fine too, for example two sponsors sharing the same RNC.</p></div>
+  <div class="step"><h3><span class="n">2</span>Sponsors</h3>
+   ${sps.map((p,k)=>`<div class="pkS"><select data-ps="${k}">${coOpts(p.company,false)}</select><input data-pm="${k}" type="number" min="0" step="1000" placeholder="${defAmt(n)}" value="${esc(p.amount)}" aria-label="Amount (SAR)"><span class="hint">SAR</span>${sps.length>1?`<button class="btn" data-pr="${k}" aria-label="Remove sponsor">×</button>`:"<span></span>"}</div>`).join("")}
+   <button class="btn" id="pkAdd">+ Add sponsor</button><p class="hint">Amount for the whole package. Leave empty to use ${defAmt(n).toLocaleString("en")} SAR. Missing a company? Add it under Sponsor companies.</p></div>
+  <div class="step"><h3><span class="n">3</span>Participation in each activity</h3>
+   ${n?`<div class="scroll"><table class="pkT"><thead><tr><th></th>${acts.map(id=>{const x=actOf(id);return`<th>${esc(aDate(x))}<br><small>${esc(x.type)}</small></th>`}).join("")}</tr></thead><tbody>${sps.map((p,k)=>`<tr><th>${esc(p.company)||"Sponsor "+(k+1)}</th>${acts.map(id=>`<td><select data-pr2="${k}" data-aid="${esc(id)}"><option value="talk" ${p.roles[id]==="talk"?"selected":""}>Gives the talk</option><option value="logo" ${p.roles[id]!=="talk"?"selected":""}>Logo only</option></select></td>`).join("")}</tr>`).join("")}</tbody></table></div>`:`<p class="hint">Choose at least one activity above.</p>`}
+   <p class="hint">You decide: a sponsor can give the talk, or appear with its logo only. Several sponsors can all be logo-only.</p></div>
+  <p><button class="btn pri" id="pgo">Save</button> <span class="hint red" id="pm"></span></p></div>`;
+  $("#drawer").scrollTop=st;
   $("#cls").onclick=close;$("#back2").onclick=()=>openA(aid);
-  $("#pn").onclick=e=>{const b=e.target.closest("button");if(b){keepA=[...document.querySelectorAll(".pa")].map(x=>x.value);keepN=[...document.querySelectorAll(".ps")].map(x=>x.value);n=+b.dataset.v;draw()}};
-  $("#pgo").onclick=()=>{const acts=[...document.querySelectorAll(".pa")].map(s=>s.value),names=[...document.querySelectorAll(".ps")].map(i=>i.value.trim());
-   if(new Set(acts).size!==n){$("#pm").textContent="Pick a different activity for each row.";return}
-   if(names.some(x=>!x)){$("#pm").textContent="Choose a sponsor for each activity.";return}if(new Set(names).size!==n){$("#pm").textContent="Choose a different company for each activity.";return}
-   const amt=$("#pamt").value;
-   names.forEach((nm,k)=>{
-    // reuse the seed deal, or an existing deal of this company that only covers activities in this package
-    let d=(k===0&&seed&&seed.company===nm)?seed:D.find(x=>x.company===nm&&x.items.length&&x.items.every(i=>acts.includes(i.aid)));
-    if(!d){d=blankD();d.company=nm;const c=CO.find(x=>x.name===nm),x=c&&c.contacts[0];if(x){d.contact=x.name;d.email=x.email;d.phone=x.phone}D.push(d)}
-    d.company=nm;d.amount=amt;d.items=acts.map((id,j)=>({aid:id,role:j===k?"talk":"logo"}));saveD(d)});
-   if(seed&&seed.company!==names[0]&&!names.includes(seed.company)){seed.items=seed.items.filter(i=>!acts.includes(i.aid));saveD(seed)}
+  for(const c of document.querySelectorAll("[data-pa]"))c.onchange=()=>{const id=c.dataset.pa;if(c.checked){if(!acts.includes(id))acts.push(id)}else acts=acts.filter(x=>x!==id);ord();draw()};
+  for(const s of document.querySelectorAll("[data-ps]"))s.onchange=()=>{sps[+s.dataset.ps].company=s.value;draw()};
+  for(const i of document.querySelectorAll("[data-pm]"))i.oninput=()=>{sps[+i.dataset.pm].amount=i.value};
+  for(const b of document.querySelectorAll("[data-pr]"))b.onclick=()=>{sps.splice(+b.dataset.pr,1);draw()};
+  for(const s of document.querySelectorAll("[data-pr2]"))s.onchange=()=>{sps[+s.dataset.pr2].roles[s.dataset.aid]=s.value};
+  $("#pkAdd").onclick=()=>{sps.push({company:"",amount:"",roles:{}});draw()};
+  $("#pgo").onclick=()=>{const m=$("#pm");const use=sps.filter(p=>p.company);
+   if(!acts.length){m.textContent="Choose at least one activity.";return}
+   if(!use.length){m.textContent="Choose at least one sponsor.";return}
+   if(new Set(use.map(p=>p.company)).size!==use.length){m.textContent="Each company can appear only once.";return}
+   for(const p of use){
+    let d=(p.dealId&&D.find(x=>x.id===p.dealId))||(seed&&seed.company===p.company?seed:null)||D.find(x=>x.company===p.company&&x.items.length&&x.items.every(i=>acts.includes(i.aid)));
+    if(!d){d=blankD();d.company=p.company;const c=CO.find(x=>x.name===p.company),x=c&&c.contacts[0];if(x){d.contact=x.name;d.email=x.email;d.phone=x.phone}D.push(d)}
+    const keep=d.items.filter(i=>!acts.includes(i.aid)&&!initActs.includes(i.aid));
+    d.company=p.company;d.amount=p.amount||String(defAmt(acts.length));d.items=keep.concat(acts.map(id=>({aid:id,role:p.roles[id]||"logo"})));saveD(d)}
+   // sponsors removed from this activity's list: take them off the activities in this package
+   for(const p of sps.filter(p=>p.dealId&&!use.some(u=>u.dealId===p.dealId))){const d=D.find(x=>x.id===p.dealId);if(d){d.items=d.items.filter(i=>!acts.includes(i.aid)&&!initActs.includes(i.aid));saveD(d)}}
+   if(seed&&!use.some(p=>p.company===seed.company)){seed.items=seed.items.filter(i=>!acts.includes(i.aid)&&!initActs.includes(i.aid));saveD(seed)}
    openA(aid)}};
  draw();document.getElementById("dw").classList.add("open")}
 
 const isEmptyD=d=>d&&!d.company&&!d.contact&&!d.email&&!d.phone&&!d.amount&&!d.sent&&!d.agreement&&!d.paid&&!d.followups.length&&!d.notes;
 function leaveDeal(){const d=D.find(x=>x.id===openDeal);if(isEmptyD(d))removeD(d.id)}
-function close(){leaveDeal();openId=null;openDeal=null;document.getElementById("dw").classList.remove("open")}
+function close(){leaveDeal();if(coT)flushCos();openId=null;openDeal=null;document.getElementById("dw").classList.remove("open")}
 $("#scrim").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 $("#list").addEventListener("click",e=>{const r=e.target.closest(".row");if(r)openA(r.dataset.id)});
 $("#bNew").onclick=()=>{const a=blank(TY[0]?.name||"Webinar",today());A.push(a);save(a);openA(a.id)};
@@ -826,14 +863,19 @@ function reportHTML(){const ALL=reportData();const R=ALL.filter(r=>RS[r.s.st]);c
  const total=D.reduce((t,d)=>t+(+d.amount||0),0),paid=D.reduce((t,d)=>t+(d.paid?+d.amount||0:0),0);
  return `<h2>Checklist report</h2><p class="note">Generated ${esc(today())} · ${R.length} activities · ${D.length} sponsor deals · ${total.toLocaleString("en")} SAR agreed, ${paid.toLocaleString("en")} SAR received</p>${cols3}${RS.acts&&R.length?tb:""}${RS.hon&&H.length?ht:""}${RS.deals&&DS.length?dt:""}`}
 const q2=v=>`"${String(tr(v)??"").replace(/"/g,'""')}"`;
-function report(){$("#rep").innerHTML=`<div class="acts" style="margin-top:16px"><button class="btn" id="back">← Back to tracker</button><button class="btn pri" id="dl">Download report (printable)</button><button class="btn" id="csv">Activities CSV</button><button class="btn" id="csv2">Sponsors CSV</button></div><p class="note" id="dlm"></p>
+function report(){$("#rep").innerHTML=`<div class="acts" style="margin-top:16px"><button class="btn" id="back">← Back to tracker</button><button class="btn pri" id="pv">Print preview</button><button class="btn" id="dl">Download report (printable)</button><button class="btn" id="csv">Activities CSV</button><button class="btn" id="csv2">Sponsors CSV</button></div><p class="note" id="dlm"></p>
  <div class="ropt"><b>Show in the report and the printout</b>
   <div class="rg">${[["follow","Needs follow-up"],["progress","In progress"],["done","Completed"]].map(([k,l])=>`<label class="ck"><input type="checkbox" data-rs="${k}" ${RS[k]?"checked":""}>${l}</label>`).join("")}</div>
   <div class="rg">${[["acts","Activities table"],["hon","Speaker & moderator honoraria"],["deals","Sponsor deals"]].map(([k,l])=>`<label class="ck"><input type="checkbox" data-rs="${k}" ${RS[k]?"checked":""}>${l}</label>`).join("")}</div></div>
  <div id="repBody">${reportHTML()}</div>`;
  $("#rep .ropt").addEventListener("change",e=>{const k=e.target.dataset.rs;if(!k)return;RS[k]=e.target.checked;try{localStorage.setItem("ssnt-repsel",JSON.stringify(RS))}catch(x){}$("#repBody").innerHTML=reportHTML()});
  $("#back").onclick=()=>{document.body.classList.remove("showrep");location.hash=""};
- $("#dl").onclick=()=>{const tmp=document.createElement("div");tmp.innerHTML=reportHTML();if(LANG==="ar"){trBusy=true;try{translateTree(tmp)}finally{trBusy=false}}dl(`SSNT Activities Report ${today()}.html`,`<!DOCTYPE html><html lang="${LANG}" dir="${LANG==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>SSNT Activities Report</title><style>body{font:14px/1.45 Arial,sans-serif;color:#121212;margin:28px}h2{font-size:24px;margin:0 0 4px}h3{font-size:16px}.note{color:#5b6770;font-size:12px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.col{background:#e3ecf0;padding:10px 12px}.col h3{font-size:15px;margin:0 0 6px}.col ul{margin:0;padding-left:16px;font-size:12px}.r h3{color:#e3120b}.w h3{color:#a86a00}.d h3{color:#1d7a46}table{border-collapse:collapse;width:100%;font-size:11px;margin:6px 0 18px}th,td{border:1px solid #bbb;padding:4px 6px}th{background:#1f3864;color:#fff}.s-done{color:#1d7a46;font-weight:bold}.s-follow{color:#e3120b;font-weight:bold}.s-wait{color:#a86a00;font-weight:bold}.s-todo{color:#777}@page{size:A4 landscape;margin:12mm}</style></head><body><p style="font-weight:bold;color:#e3120b;margin:0">SSNT · ${tr("Saudi Society of Nephrology and Transplantation")}</p>${tmp.innerHTML}<script>window.print&&setTimeout(()=>window.print(),300)<\/script></body></html>`,"text/html")};
+ const printBody=()=>{const tmp=document.createElement("div");tmp.innerHTML=reportHTML();if(LANG==="ar"){trBusy=true;try{translateTree(tmp)}finally{trBusy=false}}return tmp};
+ $("#pv").onclick=()=>{const tmp=printBody();const w=document.createElement("div");w.id="pvw";w.setAttribute("dir",LANG==="ar"?"rtl":"ltr");
+  w.innerHTML=`<div class="pvbar"><b>Print preview</b><span class="pvn">A4 landscape</span><button class="btn pri" id="pvdl">Download report (printable)</button><button class="btn" id="pvx">Close</button></div><div class="paper"><p class="pbrand">SSNT · ${esc(tr("Saudi Society of Nephrology and Transplantation"))}</p>${tmp.innerHTML}</div>`;
+  document.body.appendChild(w);document.body.style.overflow="hidden";
+  const shut=()=>{w.remove();document.body.style.overflow=""};$("#pvx").onclick=shut;$("#pvdl").onclick=()=>{$("#dl").click()};w.addEventListener("click",e=>{if(e.target===w)shut()})};
+ $("#dl").onclick=()=>{const tmp=printBody();dl(`SSNT Activities Report ${today()}.html`,`<!DOCTYPE html><html lang="${LANG}" dir="${LANG==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>SSNT Activities Report</title><style>body{font:14px/1.45 Arial,sans-serif;color:#121212;margin:28px}h2{font-size:24px;margin:0 0 4px}h3{font-size:16px}.note{color:#5b6770;font-size:12px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.col{background:#e3ecf0;padding:10px 12px}.col h3{font-size:15px;margin:0 0 6px}.col ul{margin:0;padding-left:16px;font-size:12px}.r h3{color:#e3120b}.w h3{color:#a86a00}.d h3{color:#1d7a46}table{border-collapse:collapse;width:100%;font-size:11px;margin:6px 0 18px}th,td{border:1px solid #bbb;padding:4px 6px}th{background:#1f3864;color:#fff}.s-done{color:#1d7a46;font-weight:bold}.s-follow{color:#e3120b;font-weight:bold}.s-wait{color:#a86a00;font-weight:bold}.s-todo{color:#777}@page{size:A4 landscape;margin:12mm}</style></head><body><p style="font-weight:bold;color:#e3120b;margin:0">SSNT · ${tr("Saudi Society of Nephrology and Transplantation")}</p>${tmp.innerHTML}<script>window.print&&setTimeout(()=>window.print(),300)<\/script></body></html>`,"text/html")};
  $("#csv").onclick=()=>{const H=["Date","End date","Type","Format","Talk sponsor","Logo sponsors","Title","Speakers","Moderator","Hospital / venue","Adult hospital","Adult speaker","Adult moderator","Pediatric hospital","Pediatric speaker","Pediatric moderator","Hotel","Hotel email sent","Hotel booked","Hotel payment","SCEGA applied","SCEGA status","Poster ready","CME applied","CME status","CME hours","CME uploaded for attendees (SCFHS)","Speaker honorarium","Moderator honorarium","Recording","Speaker approval to publish","YouTube","X","Status","Next action"];
   const rows=reportData().map(({a,s})=>{const sp=dealsOf(a),ph=!isV(a);return[a.date,hasEnd(a)?a.endDate:"",a.type,ph?"Physical":"Virtual",sp.filter(x=>x.role==="talk").map(x=>x.d.company).join("; "),sp.filter(x=>x.role!=="talk").map(x=>x.d.company).join("; "),a.info.title,isV(a)?spkNames(a).join("; "):a.info.speaker,a.info.moderator,hasSes(a)?"":a.info.hospital,...(hasSes(a)?SES.flatMap(([k])=>[a.sessions[k].hospital,a.sessions[k].speaker,a.sessions[k].moderator]):["","","","","",""]),ph?a.hotel.name:"",ph?(a.hotel.emailSent?"Yes":"No"):"",ph?a.hotel.booked:"",ph?a.hotel.payment:"",ph?(a.scega.applied?"Yes":"No"):"",ph?a.scega.status:"",a.poster.ready?"Yes":"No",a.cme.applied?"Yes":"No",a.cme.status,a.cme.hours,ph?(a.post.cmeUploaded?"Yes":"No"):"",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+x.honorarium).join("; "),ph?"":a.post.honorariumMod,ph?"":a.post.video?"Yes":"No",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+x.publishOk).join("; "),ph?"":a.post.youtube?"Yes":"No",ph?"":a.post.x?"Yes":"No",s.st,s.nx].map(q2).join(",")});
   dl(`SSNT Activities ${today()}.csv`,"﻿"+[H.map(q2).join(","),...rows].join("\r\n"),"text/csv")};
