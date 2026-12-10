@@ -78,7 +78,8 @@ button{cursor:pointer}
 .pc:hover{background:var(--pan)}.pc i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 22px "Source Serif 4",serif;font-style:normal}
 .pc b{display:block;font-size:20px}.pc span{color:var(--mut);font-size:15px}
 .lgf{display:flex;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:14px}
-[dir=rtl] .drawer{right:auto;left:0;transform:translateX(-100%);box-shadow:8px 0 30px rgba(0,0,0,.18)}[dir=rtl] .open .drawer{transform:none}
+[dir=rtl] .drawer{right:auto;left:0;transform:translateX(-100%)}[dir=rtl] .open .drawer{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.18)}
+.drawer{box-shadow:none!important}.open .drawer{box-shadow:-8px 0 30px rgba(0,0,0,.18)!important}[dir=rtl] .open .drawer{box-shadow:8px 0 30px rgba(0,0,0,.18)!important}
 [dir=rtl] .row,[dir=rtl] .kpi,[dir=rtl] .ck2 td:nth-child(-n+3){text-align:right}
 [dir=rtl] .dt{border-left:0;border-right:4px solid var(--c);padding-left:0;padding-right:10px}
 [dir=rtl] .spc{border-left-width:1px;border-right:4px solid var(--mut)}[dir=rtl] .spc.talk{border-right-color:var(--ok)}
@@ -197,6 +198,7 @@ table.ck2{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 40px}
 .ck2 th,.ck2 td{border:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
 .ck2 th{background:var(--ink);color:var(--bg);font-weight:600}
 .ck2 td:nth-child(-n+3){text-align:left}
+.ropt{background:var(--pan);border-radius:8px;padding:12px 16px;margin:6px 0 10px}.ropt b{font-size:15px}.rg{display:flex;flex-wrap:wrap;gap:4px 22px}.rg .ck{min-height:38px;font-size:15px}
 .s-done{color:var(--ok);font-weight:600}.s-follow{color:var(--red);font-weight:600}.s-wait{color:var(--wait);font-weight:600}.s-todo{color:var(--mut)}
 </style>
 <section class="wrap rep" id="rep"></section>
@@ -342,6 +344,7 @@ const AR={
 "Speaker &amp; moderator honoraria":"مكافآت المتحدثين والمحاورين","Speaker & moderator honoraria":"مكافآت المتحدثين والمحاورين","Role":"الدور","Overdue: not transferred":"متأخرة: لم تُحوَّل","No virtual activities yet":"لا توجد أنشطة افتراضية بعد","Activity ":"النشاط",
 "Conference":"مؤتمر","End date (multi-day events)":"تاريخ الانتهاء (للفعاليات متعددة الأيام)","End date":"تاريخ الانتهاء","Add the 19 events from the 2027 roadmap":"إضافة الفعاليات الـ19 من خطة 2027",
 "Yes, replied with proposal":"نعم، ردّ بعرض سعر","Hotel replied with a proposal: review it and confirm the booking":"ردّ الفندق بعرض سعر: راجعه وأكّد الحجز","proposal":"ردّ بعرض سعر",
+"Show in the report and the printout":"ما يظهر في التقرير وفي الطباعة","Activities table":"جدول الأنشطة","Choose at least one status to show.":"اختر حالة واحدة على الأقل لعرضها.",
 "Connect to the Google Sheet":"الربط مع ملف Google Sheet","One-time setup on this device. After this, everything saves and syncs automatically.":"إعداد لمرة واحدة على هذا الجهاز، وبعدها يتم الحفظ والمزامنة تلقائيًا.",
 "Google Apps Script Web app URL":"رابط تطبيق الويب من Google Apps Script","Team password":"كلمة مرور الفريق","The first person to connect chooses it":"أول من يتصل يختارها","Connect":"اتصال","Connecting…":"جارٍ الاتصال…",
 "The URL is the one you copied when you deployed the connector (see the setup guide).":"الرابط هو الذي نسخته عند نشر الموصل (راجع دليل الإعداد).","Mr. Ezbon does not need the URL: send him the invite link from the tracker, and he only types the password.":"لا يحتاج أ. إزبون إلى الرابط: أرسل له رابط الدعوة من الصفحة، ويكتب كلمة المرور فقط.",
@@ -463,7 +466,8 @@ const fill=a=>{fillObj(a,blank(a.type||"Webinar",a.date||today()));
 const DEF_HOTEL="Crowne Plaza RDC Hotel";
 const spkNames=a=>a.info.speakers.map(x=>x.name.trim()).filter(Boolean);
 const fillD=d=>{fillObj(d,blankD());if(!Array.isArray(d.followups))d.followups=[];if(!Array.isArray(d.items))d.items=[];return d};
-const hasEnd=a=>a.endDate&&a.endDate>a.date;
+const multiDay=a=>{const t=tInfo(a.type);return t.multiDay??(t.format==="physical"&&!(t.sessions??(t.name==="RNC")))};
+const hasEnd=a=>multiDay(a)&&a.endDate&&a.endDate>a.date;
 const aDate=a=>{const d=pd(a.date);if(!hasEnd(a))return `${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`;const e=pd(a.endDate);return d.getMonth()===e.getMonth()?`${d.getDate()}–${e.getDate()} ${MON[d.getMonth()].slice(0,3)}`:`${d.getDate()} ${MON[d.getMonth()].slice(0,3)} – ${e.getDate()} ${MON[e.getMonth()].slice(0,3)}`};
 const lastDay=a=>hasEnd(a)?a.endDate:a.date;
 const actOf=id=>A.find(a=>a.id===id);
@@ -653,7 +657,7 @@ function openA(id){const a=actOf(id);if(!a)return;openId=id;openDeal=null;sn=0;c
  const linkable=D.filter(d=>!d.items.some(i=>i.aid===a.id));
  $("#drawer").innerHTML=`<div class="dh"><div id="dhh"></div><button class="x" id="cls" aria-label="Close">×</button></div><div class="db">
  <div class="step"><h3>Activity</h3><div class="g2">${S("Activity type","type",topts)}${F("Date","date","date")}
- ${F("End date (multi-day events)","endDate","date")}${F("Time","time","time")}</div><p class="hint">${isW?"Virtual activity: no hotel, hospital or SCEGA steps.":"Physical activity: includes hospital / venue, hotel and SCEGA steps."}</p></div>
+ ${multiDay(a)?F("End date (multi-day events)","endDate","date"):""}${F("Time","time","time")}</div><p class="hint">${isW?"Virtual activity: no hotel, hospital or SCEGA steps.":"Physical activity: includes hospital / venue, hotel and SCEGA steps."}</p></div>
  <div class="step">${stepH("Sponsor","Sponsors")}<div id="spL"></div>
   <div class="acts" style="margin-top:10px"><button class="btn" id="addS">+ Single sponsor</button><button class="btn" id="addP">+ Shared package (2–3 sponsors)</button></div>
   ${linkable.length?`<div class="addfu"><select id="lnk" style="flex:1;min-height:42px;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:0 8px"><option value="">Link an existing sponsor deal…</option>${linkable.map(d=>`<option value="${esc(d.id)}">${esc(d.company||"Unnamed")} · ${d.items.length} activit${d.items.length===1?"y":"ies"}</option>`).join("")}</select><button class="btn" id="lnkB">Link</button></div>`:""}
@@ -805,11 +809,13 @@ const LBL={done:"Done",follow:"Follow-up",wait:"Pending",todo:"To do",na:"n/a"};
 const reportData=()=>A.slice().sort((x,y)=>x.date.localeCompare(y.date)).map(a=>({a,s:status(a)}));
 const spText=a=>{const sp=dealsOf(a);return sp.length?sp.map(x=>(x.d.company||"Unnamed")+(x.role==="talk"?" (talk)":" (logo)")).join(", "):"—"};
 const lineName=a=>`${aDate(a)} · ${a.type}`;
-function reportHTML(){const R=reportData();const grp=k=>R.filter(r=>r.s.st===k);
+let RS={follow:true,progress:false,done:false,acts:true,hon:true,deals:true};try{Object.assign(RS,JSON.parse(localStorage.getItem("ssnt-repsel")||"{}"))}catch(e){}
+function reportHTML(){const ALL=reportData();const R=ALL.filter(r=>RS[r.s.st]);const grp=k=>R.filter(r=>r.s.st===k);
  const li=arr=>arr.length?arr.map(r=>`<li><b>${esc(lineName(r.a))}</b>: ${esc(r.s.nx)}</li>`).join(""):"<li>None</li>";
- const cols3=`<div class="cols"><div class="col r"><h3>Needs follow-up (${grp("follow").length})</h3><ul>${li(grp("follow"))}</ul></div><div class="col w"><h3>In progress (${grp("progress").length})</h3><ul>${li(grp("progress"))}</ul></div><div class="col d"><h3>Completed (${grp("done").length})</h3><ul>${li(grp("done"))}</ul></div></div>`;
+ const C3=[["follow","r","Needs follow-up"],["progress","w","In progress"],["done","d","Completed"]].filter(x=>RS[x[0]]);
+ const cols3=C3.length?`<div class="cols" style="grid-template-columns:repeat(${C3.length},minmax(0,1fr))">${C3.map(([k,c,l])=>`<div class="col ${c}"><h3>${l} (${grp(k).length})</h3><ul>${li(grp(k))}</ul></div>`).join("")}</div>`:`<p class="note warn">Choose at least one status to show.</p>`;
  const tb=`<h3 style="margin:18px 0 0">Activities</h3><div class="scroll"><table class="ck2"><thead><tr><th>Date</th><th>Type</th><th>Sponsors</th><th>Sponsor confirmation</th><th>Agreement, invoice &amp; payment</th><th>Activity data</th><th>Hotel</th><th>SCEGA</th><th>Poster</th><th>CME</th><th>After event</th><th>Next action</th></tr></thead><tbody>${R.map(({a,s})=>`<tr><td>${esc(a.date.split("-").reverse().join("/"))}${hasEnd(a)?" – "+esc(a.endDate.split("-").reverse().join("/")):""}</td><td>${esc(a.type)}</td><td style="text-align:left;white-space:normal;min-width:160px">${esc(spText(a))}</td>${s.steps.map(x=>`<td class="s-${x.st}">${LBL[x.st]}</td>`).join("")}<td style="text-align:left;white-space:normal;min-width:220px">${esc(s.nx)}</td></tr>`).join("")}</tbody></table></div>`;
- const DS=D.slice().sort((x,y)=>(x.company||"").localeCompare(y.company||""));
+ const DS=D.slice().filter(d=>RS[dealStatus(d).st]).sort((x,y)=>(x.company||"").localeCompare(y.company||""));
  const dt=`<h3 style="margin:18px 0 0">Sponsor deals</h3><div class="scroll"><table class="ck2"><thead><tr><th>Sponsor</th><th>Amount (SAR)</th><th>Activities (role)</th><th>Proposal &amp; confirmation</th><th>Agreement, invoice &amp; payment</th><th>Next action</th></tr></thead><tbody>${DS.map(d=>{const s=dealStatus(d);return`<tr><td>${esc(d.company)||"Unnamed"}</td><td style="text-align:right">${d.amount?esc((+d.amount).toLocaleString("en")):"—"}</td><td style="text-align:left;white-space:normal;min-width:200px">${esc(d.items.map(i=>{const a=actOf(i.aid);return a?`${aDate(a)} ${a.type} (${i.role==="talk"?"talk":"logo"})`:""}).filter(Boolean).join(", "))}</td>${s.steps.map(x=>`<td class="s-${x.st}">${LBL[x.st]}</td>`).join("")}<td style="text-align:left;white-space:normal;min-width:200px">${esc(s.st==="done"?"Complete":s.nx)}</td></tr>`}).join("")||'<tr><td colspan="6">No sponsor deals yet</td></tr>'}</tbody></table></div>`;
  const H=[];for(const{a}of R){if(!isV(a))continue;const past=daysTo(lastDay(a))<0;
   a.info.speakers.forEach((x,k)=>H.push({a,name:x.name.trim()||"Speaker "+(k+1),role:"Speaker",st:x.honorarium,past}));
@@ -818,9 +824,14 @@ function reportHTML(){const R=reportData();const grp=k=>R.filter(r=>r.s.st===k);
  const hc={done:H.filter(h=>h.st==="done").length,pend:H.filter(h=>h.st==="pending").length,late:H.filter(h=>h.st!=="done"&&h.st!=="pending"&&h.past).length};
  const ht=`<h3 style="margin:18px 0 0">Speaker &amp; moderator honoraria</h3><p class="note">${hc.done} transferred · ${hc.pend} pending · ${hc.late} overdue</p><div class="scroll"><table class="ck2"><thead><tr><th>Date</th><th>Activity</th><th>Name</th><th>Role</th><th>Honorarium</th></tr></thead><tbody>${H.map(h=>{const[c,l]=hs(h);return`<tr><td>${esc(h.a.date.split("-").reverse().join("/"))}</td><td style="text-align:left;white-space:normal;min-width:180px">${esc(h.a.info.title||h.a.type)}</td><td>${esc(h.name)}</td><td>${h.role}</td><td class="s-${c}">${l}</td></tr>`}).join("")||'<tr><td colspan="5">No virtual activities yet</td></tr>'}</tbody></table></div>`;
  const total=D.reduce((t,d)=>t+(+d.amount||0),0),paid=D.reduce((t,d)=>t+(d.paid?+d.amount||0:0),0);
- return `<h2>Checklist report</h2><p class="note">Generated ${esc(today())} · ${R.length} activities · ${D.length} sponsor deals · ${total.toLocaleString("en")} SAR agreed, ${paid.toLocaleString("en")} SAR received</p>${cols3}${tb}${ht}${dt}`}
+ return `<h2>Checklist report</h2><p class="note">Generated ${esc(today())} · ${R.length} activities · ${D.length} sponsor deals · ${total.toLocaleString("en")} SAR agreed, ${paid.toLocaleString("en")} SAR received</p>${cols3}${RS.acts&&R.length?tb:""}${RS.hon&&H.length?ht:""}${RS.deals&&DS.length?dt:""}`}
 const q2=v=>`"${String(tr(v)??"").replace(/"/g,'""')}"`;
-function report(){$("#rep").innerHTML=`<div class="acts" style="margin-top:16px"><button class="btn" id="back">← Back to tracker</button><button class="btn pri" id="dl">Download report (printable)</button><button class="btn" id="csv">Activities CSV</button><button class="btn" id="csv2">Sponsors CSV</button></div><p class="note" id="dlm"></p>`+reportHTML();
+function report(){$("#rep").innerHTML=`<div class="acts" style="margin-top:16px"><button class="btn" id="back">← Back to tracker</button><button class="btn pri" id="dl">Download report (printable)</button><button class="btn" id="csv">Activities CSV</button><button class="btn" id="csv2">Sponsors CSV</button></div><p class="note" id="dlm"></p>
+ <div class="ropt"><b>Show in the report and the printout</b>
+  <div class="rg">${[["follow","Needs follow-up"],["progress","In progress"],["done","Completed"]].map(([k,l])=>`<label class="ck"><input type="checkbox" data-rs="${k}" ${RS[k]?"checked":""}>${l}</label>`).join("")}</div>
+  <div class="rg">${[["acts","Activities table"],["hon","Speaker & moderator honoraria"],["deals","Sponsor deals"]].map(([k,l])=>`<label class="ck"><input type="checkbox" data-rs="${k}" ${RS[k]?"checked":""}>${l}</label>`).join("")}</div></div>
+ <div id="repBody">${reportHTML()}</div>`;
+ $("#rep .ropt").addEventListener("change",e=>{const k=e.target.dataset.rs;if(!k)return;RS[k]=e.target.checked;try{localStorage.setItem("ssnt-repsel",JSON.stringify(RS))}catch(x){}$("#repBody").innerHTML=reportHTML()});
  $("#back").onclick=()=>{document.body.classList.remove("showrep");location.hash=""};
  $("#dl").onclick=()=>{const tmp=document.createElement("div");tmp.innerHTML=reportHTML();if(LANG==="ar"){trBusy=true;try{translateTree(tmp)}finally{trBusy=false}}dl(`SSNT Activities Report ${today()}.html`,`<!DOCTYPE html><html lang="${LANG}" dir="${LANG==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>SSNT Activities Report</title><style>body{font:14px/1.45 Arial,sans-serif;color:#121212;margin:28px}h2{font-size:24px;margin:0 0 4px}h3{font-size:16px}.note{color:#5b6770;font-size:12px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.col{background:#e3ecf0;padding:10px 12px}.col h3{font-size:15px;margin:0 0 6px}.col ul{margin:0;padding-left:16px;font-size:12px}.r h3{color:#e3120b}.w h3{color:#a86a00}.d h3{color:#1d7a46}table{border-collapse:collapse;width:100%;font-size:11px;margin:6px 0 18px}th,td{border:1px solid #bbb;padding:4px 6px}th{background:#1f3864;color:#fff}.s-done{color:#1d7a46;font-weight:bold}.s-follow{color:#e3120b;font-weight:bold}.s-wait{color:#a86a00;font-weight:bold}.s-todo{color:#777}@page{size:A4 landscape;margin:12mm}</style></head><body><p style="font-weight:bold;color:#e3120b;margin:0">SSNT · ${tr("Saudi Society of Nephrology and Transplantation")}</p>${tmp.innerHTML}<script>window.print&&setTimeout(()=>window.print(),300)<\/script></body></html>`,"text/html")};
  $("#csv").onclick=()=>{const H=["Date","End date","Type","Format","Talk sponsor","Logo sponsors","Title","Speakers","Moderator","Hospital / venue","Adult hospital","Adult speaker","Adult moderator","Pediatric hospital","Pediatric speaker","Pediatric moderator","Hotel","Hotel email sent","Hotel booked","Hotel payment","SCEGA applied","SCEGA status","Poster ready","CME applied","CME status","CME hours","CME uploaded for attendees (SCFHS)","Speaker honorarium","Moderator honorarium","Recording","Speaker approval to publish","YouTube","X","Status","Next action"];
