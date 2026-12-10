@@ -130,7 +130,7 @@ button{cursor:pointer}
 <main class="wrap" id="list"></main>
 <div class="wrap legend">
   <span><i style="background:var(--ok)"></i>Done</span><span><i style="background:var(--wait)"></i>Waiting / pending</span><span><i style="background:var(--red)"></i>Needs follow-up</span><span><i style="background:var(--line)"></i>Not started</span>
-  <span>Steps: Sponsors · Agreement &amp; payment · Activity data · Hotel (RNC) · SCEGA (RNC) · Poster · CME · After the event</span>
+  <button class="lk" id="restore">Restore any missing 2027 roadmap events</button><span>Steps: Sponsors · Agreement &amp; payment · Activity data · Hotel (RNC) · SCEGA (RNC) · Poster · CME · After the event</span>
 </div>
 
 <style>
@@ -211,6 +211,7 @@ table.ck2{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 40px}
 .paper .cols{gap:12px;margin:14px 0}.paper .col{background:#e3ecf0;border-radius:0;padding:10px 12px}.paper .col ul{font-size:12px}.paper .r h3{color:#e3120b}.paper .w h3{color:#a86a00}.paper .d h3{color:#1d7a46}
 .paper .scroll{overflow:visible}.paper .ck2{font-size:11px;margin:6px 0 18px;width:100%}.paper .ck2 th,.paper .ck2 td{border:1px solid #bbb;padding:4px 6px;white-space:normal;color:#121212}.paper .ck2 th{background:#1f3864;color:#fff}
 .paper .s-done{color:#1d7a46!important}.paper .s-follow{color:#e3120b!important}.paper .s-wait{color:#a86a00!important}.paper .s-todo{color:#777!important}
+.fbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff4d6;color:#5a4300;border:1px solid #f0d28a;border-radius:8px;padding:8px 12px;margin:12px 0 0;font-size:15px}.fbar .btn{min-height:38px;padding:0 12px;font-size:14px}
 .s-done{color:var(--ok);font-weight:600}.s-follow{color:var(--red);font-weight:600}.s-wait{color:var(--wait);font-weight:600}.s-todo{color:var(--mut)}
 </style>
 <section class="wrap rep" id="rep"></section>
@@ -240,9 +241,11 @@ async function pull(){if(!API||!KEY)return;try{const j=await call({action:"all"}
  const sig=JSON.stringify(cache);loaded=true;if(sig!==last){last=sig;notify()}
  const t=new Date();status(outbox.length?`Connected to the Google Sheet · ${outbox.length} change(s) waiting to sync`:`Connected to the Google Sheet · last sync ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}`)}
  catch(e){status(`Offline: ${outbox.length} change(s) will be sent automatically when the connection is back.`,true)}}
-let flushing=false;
-async function flush(){if(flushing||!outbox.length||!API||!KEY)return;flushing=true;const ops=outbox.slice(0,40);
- try{const j=await call({action:"batch",ops});if(j.ok){outbox=outbox.slice(ops.length);saveOut();if(outbox.length)setTimeout(flush,300);else pull()}else status("Could not save: "+j.error,true)}
+let flushing=false,retry=0;
+async function flush(){if(flushing||!outbox.length||!API||!KEY)return;flushing=true;const ops=outbox.slice(0,150);
+ try{const j=await call({action:"batch",ops});if(j.ok){retry=0;outbox=outbox.filter(o=>!ops.includes(o));saveOut();if(outbox.length)setTimeout(flush,300);else pull()}
+  else if(/busy|lock|Lock|التأمين/.test(j.error||"")){retry++;status(`Saving… the Google Sheet is busy, retrying automatically (${outbox.length} change(s) waiting).`);setTimeout(flush,Math.min(2000*retry,15000))}
+  else status("Could not save: "+j.error,true)}
  catch(e){status(`Offline: ${outbox.length} change(s) will be sent automatically when the connection is back.`,true)}
  finally{flushing=false}}
 function queue(op){op.by=(()=>{try{return localStorage.getItem("ssnt-user")||""}catch(e){return""}})();
@@ -363,6 +366,9 @@ const AR={
 "Choose at least one activity above.":"اختر نشاطًا واحدًا على الأقل.","Save":"حفظ","Choose at least one activity.":"اختر نشاطًا واحدًا على الأقل.","Choose at least one sponsor.":"اختر راعيًا واحدًا على الأقل.","Each company can appear only once.":"لا يمكن تكرار الشركة نفسها.",
 "+ Several sponsors / shared package":"+ أكثر من راعٍ / باقة مشتركة","Set each sponsor's participation: giving the talk or logo only.":"حدّد مشاركة كل راعٍ: محاضرة أو شعار فقط.","SAR":"ريال",
 "Print preview":"معاينة الطباعة","A4 landscape":"A4 بالعرض","Close":"إغلاق",
+"Show all activities":"عرض كل الأنشطة",
+"Restore any missing 2027 roadmap events":"استعادة أي فعالية ناقصة من خطة 2027","Nothing was missing":"لا توجد فعاليات ناقصة",
+"logo only":"شعار فقط",
 "Connect to the Google Sheet":"الربط مع ملف Google Sheet","One-time setup on this device. After this, everything saves and syncs automatically.":"إعداد لمرة واحدة على هذا الجهاز، وبعدها يتم الحفظ والمزامنة تلقائيًا.",
 "Google Apps Script Web app URL":"رابط تطبيق الويب من Google Apps Script","Team password":"كلمة مرور الفريق","The first person to connect chooses it":"أول من يتصل يختارها","Connect":"اتصال","Connecting…":"جارٍ الاتصال…",
 "The URL is the one you copied when you deployed the connector (see the setup guide).":"الرابط هو الذي نسخته عند نشر الموصل (راجع دليل الإعداد).","Mr. Ezbon does not need the URL: send him the invite link from the tracker, and he only types the password.":"لا يحتاج أ. إزبون إلى الرابط: أرسل له رابط الدعوة من الصفحة، ويكتب كلمة المرور فقط.",
@@ -389,6 +395,9 @@ const PAT=[
  [/^(\d+) transferred · (\d+) pending · (\d+) overdue$/,m=>`${m[1]} تم تحويلها · ${m[2]} معلّقة · ${m[3]} متأخرة`],
  [/^Amount for the whole package\. Leave empty to use ([\d,]+) SAR\. Missing a company\? Add it under Sponsor companies\.$/,m=>`المبلغ عن الباقة كلها. اتركه فارغًا ليُستخدم ${m[1]} ريال. هل تنقص شركة؟ أضفها من «الشركات الراعية».`],
  [/^Sponsor (\d+)$/,m=>`الراعي ${m[1]}`],
+ [/^(\d+) hidden by filters$/,m=>`${m[1]} ${+m[1]===1?"نشاط مخفي":"أنشطة مخفية"} بسبب الفلاتر`],
+ [/^(\d+) event\(s\) restored$/,m=>`تمت استعادة ${m[1]} فعالية`],
+ [/^Saving… the Google Sheet is busy, retrying automatically \((\d+) change\(s\) waiting\)\.$/,m=>`جارٍ الحفظ… ملف Google Sheet مشغول، وتتم إعادة المحاولة تلقائيًا (${m[1]} تغييرات بانتظار الحفظ).`],
  [/^Connected to the Google Sheet · last sync (.+)$/,m=>`متصل بملف Google Sheet · آخر مزامنة ${m[1]}`],
  [/^Connected to the Google Sheet · (\d+) change\(s\) waiting to sync$/,m=>`متصل بملف Google Sheet · ${m[1]} تغييرات بانتظار المزامنة`],
  [/^Offline: (\d+) change\(s\) will be sent automatically when the connection is back\.$/,m=>`غير متصل: سيتم إرسال ${m[1]} تغييرات تلقائيًا عند عودة الاتصال.`],
@@ -625,7 +634,8 @@ $("#bCos").onclick=openCos;
 function sponsorLine(a){const sp=dealsOf(a);if(!sp.length)return{t:'<span style="color:var(--mut)">No sponsor yet</span>',s:"&nbsp;"};
  const talk=sp.filter(x=>x.role==="talk").map(x=>x.d.company||"Unnamed"),logo=sp.filter(x=>x.role!=="talk").map(x=>x.d.company||"Unnamed");
  const shared=sp.some(x=>x.d.items.length>1);
- return{t:esc(talk.length?talk.join(", "):"Talk not assigned")+(talk.length?' <span class="badge">talk</span>':""),s:esc([logo.length?"Logo: "+logo.join(", "):"",sp.length===1&&!shared&&sp[0].d.amount?sar(sp[0].d.amount):shared?"Shared package":""].filter(Boolean).join(" · "))||"&nbsp;"}}
+ if(!talk.length)return{t:esc(logo.join(", "))+' <span class="badge">logo only</span>',s:esc([shared?"Shared package":sp.length===1&&sp[0].d.amount?sar(sp[0].d.amount):""].filter(Boolean).join(" · "))||"&nbsp;"};
+ return{t:esc(talk.join(", "))+' <span class="badge">talk</span>',s:esc([logo.length?"Logo: "+logo.join(", "):"",sp.length===1&&!shared&&sp[0].d.amount?sar(sp[0].d.amount):shared?"Shared package":""].filter(Boolean).join(" · "))||"&nbsp;"}}
 function render(){
  const all=A.map(a=>({a,s:status(a)}));
  const c={t:all.length,f:all.filter(x=>x.s.st==="follow").length,p:all.filter(x=>x.s.st==="progress").length,d:all.filter(x=>x.s.st==="done").length};
@@ -633,8 +643,10 @@ function render(){
  const qq=q.toLowerCase();
  const rows=all.filter(({a,s})=>(fType==="all"||a.type===fType)&&(fStat==="all"||s.st===fStat)&&(!qq||JSON.stringify([dealsOf(a).map(x=>[x.d.company,x.d.contact]),a.info,a.sessions,a.hotel.name,a.notes,a.type]).toLowerCase().includes(qq))).sort((x,y)=>x.a.date.localeCompare(y.a.date));
  if(!A.length){$("#list").innerHTML=`<div class="empty"><p>No activities yet.</p><p><button class="btn pri" id="seed">Add the 19 events from the 2027 roadmap</button></p></div>`;$("#seed").onclick=seed;return}
- if(!rows.length){$("#list").innerHTML=`<div class="empty">No activities match these filters.</div>`;return}
- let h="",m=-1;
+ const hidden=all.length-rows.length;
+ const fbar=hidden?`<div class="fbar"><span>${hidden} hidden by filters</span><button class="btn" id="fclr">Show all activities</button></div>`:"";
+ if(!rows.length){$("#list").innerHTML=fbar+`<div class="empty">No activities match these filters.</div>`;bindClr();return}
+ let h=fbar,m=-1;
  for(const{a,s}of rows){const d=pd(a.date);const mm=d.getFullYear()*12+d.getMonth();
   if(mm!==m){m=mm;const n=rows.filter(r=>{const x=pd(r.a.date);return x.getFullYear()*12+x.getMonth()===mm}).length;h+=`<div class="month"><h2>${MON[d.getMonth()]} ${d.getFullYear()}</h2><span>${n} activit${n>1?"ies":"y"}</span></div>`}
   const isW=isV(a),dl=daysTo(a.date);
@@ -648,8 +660,9 @@ function render(){
    <div class="c3"><span class="ti" style="font-weight:500">${sl.t}</span><span class="sub">${sl.s}</span></div>
    <div class="c4"><div class="pipe">${s.steps.map(x=>`<i class="${x.st==="todo"?"":x.st}" title="${esc(x.k)}"></i>`).join("")}</div><span class="nx ${s.st}">${esc(s.nx)}</span><span class="badge ${soon?"soon":""}">${when}</span></div>
   </button>`}
- $("#list").innerHTML=h;
+ $("#list").innerHTML=h;bindClr();
  if(document.body.classList.contains("showrep"))report()}
+function bindClr(){const b=$("#fclr");if(b)b.onclick=()=>{fType="all";fStat="all";q="";$("#q").value="";for(const x of $("#fType").children)x.classList.toggle("on",x.dataset.v==="all");for(const x of $("#fStat").children)x.classList.toggle("on",x.dataset.v==="all");render()}}
 function seed(){for(const[t,d,e,n]of SEED){const id=(t==="RNC"?"r-":t==="Conference"?"c-":"w-")+d;if(A.some(a=>a.id===id))continue;const a=blank(t,d);a.id=id;if(e)a.endDate=e;if(n)a.info.title=n;A.push(a);save(a)}}
 
 // ---- form helpers ----
@@ -834,6 +847,7 @@ function leaveDeal(){const d=D.find(x=>x.id===openDeal);if(isEmptyD(d))removeD(d
 function close(){leaveDeal();if(coT)flushCos();openId=null;openDeal=null;document.getElementById("dw").classList.remove("open")}
 $("#scrim").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 $("#list").addEventListener("click",e=>{const r=e.target.closest(".row");if(r)openA(r.dataset.id)});
+$("#restore").onclick=()=>{const before=A.length;seed();const n=A.length-before;$("#restore").textContent=n?`${n} event(s) restored`:"Nothing was missing"};
 $("#bNew").onclick=()=>{const a=blank(TY[0]?.name||"Webinar",today());A.push(a);save(a);openA(a.id)};
 const seg=(id,set)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.v);for(const x of $(id).children)x.classList.toggle("on",x===b);render()});
 function typeBar(){$("#fType").innerHTML=`<button data-v="all" class="${fType==="all"?"on":""}">All</button>`+TY.map(t=>`<button data-v="${esc(t.name)}" class="${fType===t.name?"on":""}">${esc(t.name)}</button>`).join("")}
