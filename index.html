@@ -73,7 +73,9 @@ button{cursor:pointer}
 .login{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;overflow:auto}.needlogin .login{display:block}
 .lgw{max-width:760px;margin:0 auto;padding:clamp(28px,7vw,80px) 20px}
 .lgw .tab{margin-bottom:18px}.lgw h1{font-size:clamp(32px,5vw,48px);margin-bottom:8px}.lgw p{color:var(--mut);margin:0 0 26px}
-.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:560px){.prof{grid-template-columns:minmax(0,1fr)}}
+.prof{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}@media(max-width:560px){.prof{grid-template-columns:minmax(0,1fr)}}
+.pcw{display:flex;flex-direction:column;gap:2px}.pcw .urm{font-size:13px;color:var(--mut);align-self:flex-start;min-height:30px}
+.addu{margin-top:18px;background:var(--pan);border-radius:8px;padding:10px 14px}.addu summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
 .pc{display:flex;gap:16px;align-items:center;text-align:start;padding:22px;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;background:var(--card);min-height:110px}
 .pc:hover{background:var(--pan)}.pc i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 22px "Source Serif 4",serif;font-style:normal}
 .pc b{display:block;font-size:20px}.pc span{color:var(--mut);font-size:15px}
@@ -88,14 +90,14 @@ button{cursor:pointer}
 [dir=rtl] td[style*="text-align:left"]{text-align:right!important}
 </style>
 <div class="login" id="login"><div class="lgw"><span class="tab">SSNT · 2027</span><h1>Who is signing in?</h1><p>Choose your profile to continue. Every change you make is recorded under your name.</p>
- <div class="prof"><button class="pc" data-u="Eng. Nehad" style="--c:var(--web)"><i>N</i><div><b>Eng. Nehad</b><span>Administrative Director</span></div></button>
- <button class="pc" data-u="Mr. Ezbon" style="--c:var(--rnc)"><i>E</i><div><b>Mr. Ezbon</b><span>SSNT Secretary</span></div></button></div>
+ <div class="prof" id="prof"></div>
+ <details class="addu"><summary>+ Add a user</summary><div class="g2"><label class="f">Name (English)<input id="uNe" placeholder="e.g. Dr. Sara Ali"></label><label class="f">Name (Arabic)<input id="uNa" dir="rtl" placeholder="مثال: د. سارة علي"></label><label class="f">Role (English)<input id="uRe" placeholder="e.g. Scientific Committee"></label><label class="f">Role (Arabic)<input id="uRa" dir="rtl" placeholder="مثال: اللجنة العلمية"></label></div><p><button class="btn pri" id="uAdd">Add user</button> <span class="hint red" id="uM"></span></p></details>
  <div class="lgf"><span>Saudi Society of Nephrology and Transplantation</span><button class="btn langb" id="bLang2">العربية</button></div></div></div>
 <header class="wrap top">
   <div class="topbar"><span class="tab">SSNT · 2027</span><div class="who"><span id="whoN"></span><button class="lk" id="bInvite">Invite link</button><button class="lk" id="bOut">Sign out</button><button class="btn langb" id="bLang">العربية</button></div></div>
   <div class="hd">
     <div><h1>Activities tracker</h1><p>Webinars, RNC and every SSNT activity, from sponsor letter to close-out. Click any activity to edit or delete it.</p></div>
-    <div class="acts"><button class="btn" id="bCos">Sponsor companies</button><button class="btn" id="bTypes">Activity types</button><button class="btn" id="bRep">Checklist report</button><button class="btn pri" id="bNew">+ New activity</button></div>
+    <div class="acts"><button class="btn" id="bCos">Sponsor companies</button><button class="btn" id="bTypes">Activity types</button><button class="btn" id="bMap">Roadmap</button><button class="btn" id="bRep">Checklist report</button><button class="btn pri" id="bNew">+ New activity</button></div>
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="bar">
@@ -186,7 +188,9 @@ label.f textarea{min-height:70px;resize:vertical}
 
 <style id="rcss"></style>
 <style>
-.rep{display:none}.showrep .rep{display:block}.showrep #list,.showrep .legend,.showrep .bar,.showrep #kpis{display:none}
+.rep,.rmapv{display:none}.showrep .rep,.showmap .rmapv{display:block}.showrep #list,.showrep .legend,.showrep .bar,.showrep #kpis,.showmap #list,.showmap .legend,.showmap .bar,.showmap #kpis{display:none}
+.rmo{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:flex-end;background:var(--pan);border-radius:10px;padding:12px 16px;margin:6px 0 8px}.rmo select{min-height:40px}.rmo .rg .ck{min-height:36px}
+.rmwrap{overflow-x:auto;margin-bottom:40px}.rmp{width:1123px;max-width:none;min-height:700px;padding:26px 30px;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.12);margin:0}
 .rep h2{font-size:26px;margin:22px 0 4px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
@@ -213,6 +217,8 @@ table.ck2{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 40px}
 .paper .scroll{overflow:visible}.paper .ck2{font-size:11px;margin:6px 0 18px;width:100%}.paper .ck2 th,.paper .ck2 td{border:1px solid #bbb;padding:4px 6px;white-space:normal;color:#121212}.paper .ck2 th{background:#1f3864;color:#fff}
 .paper .s-done{color:#1d7a46!important}.paper .s-follow{color:#e3120b!important}.paper .s-wait{color:#a86a00!important}.paper .s-todo{color:#777!important}
 .fbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff4d6;color:#5a4300;border:1px solid #f0d28a;border-radius:8px;padding:8px 12px;margin:12px 0 0;font-size:15px}.fbar .btn{min-height:38px;padding:0 12px;font-size:14px}
+.rcfg{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.rcfg>b{display:block;font-size:14px;margin-bottom:2px}.rcfg .ck{min-height:36px;font-size:14px}.rcfg summary{cursor:pointer;font-size:14px;font-weight:600;padding:6px 0}.ckl{display:grid;gap:0 8px}
+.nlog .nd{min-height:30px;color:var(--red);padding:0 6px}.nlog small{color:var(--mut)}
 .rgrid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start;margin:8px 0 40px}@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 .rsel{background:var(--pan);border-radius:10px;padding:14px;position:sticky;top:10px}.rsel>b{display:block;font-size:16px}.qs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.qs .btn{min-height:34px;padding:0 10px;font-size:13px}
 .rlist{max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px}.rlm{font-weight:600;font-size:13px;color:var(--mut);margin:10px 0 2px}
@@ -221,6 +227,7 @@ table.ck2{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 40px}
 .s-done{color:var(--ok);font-weight:600}.s-follow{color:var(--red);font-weight:600}.s-wait{color:var(--wait);font-weight:600}.s-todo{color:var(--mut)}
 </style>
 <section class="wrap rep" id="rep"></section>
+<section class="wrap rmapv" id="rmap"></section>
 
 <script>
 // ===== Google Sheets sync (GitHub version) =====
@@ -378,11 +385,26 @@ const AR={
 "Choose the activities to print":"اختر الفعاليات المطلوب طباعتها","All activities":"كل الفعاليات","Clear":"إلغاء الكل","Activities checklist report":"تقرير متابعة الفعاليات","Checkpoint":"نقطة التحقق","Details":"التفاصيل","complete":"مكتمل","Not yet":"لم يتم",
 "Choose the activities to include.":"اختر الفعاليات المطلوب إدراجها في التقرير.","A4 portrait":"A4 بالطول","No sponsor yet":"لا يوجد راعٍ بعد","Applied, waiting":"تم التقديم، بانتظار الاعتماد",
 "Sponsor confirmation email received?":"هل تم استلام إيميل تأكيد المشاركة من الشركة الراعية؟","Sponsorship amount transferred by the sponsor?":"هل تم تحويل المبلغ من الشركة الراعية؟","Poster designed?":"هل تم تصميم البوستر؟",
-"CME hours approved by the Saudi Commission (SCFHS)?":"هل تم اعتماد الساعات من هيئة التخصصات الصحية؟","Hotel booking confirmed?":"هل تم تأكيد حجز الفندق؟","Hotel payment transferred?":"هل تم تحويل مبلغ الفندق؟","Invoice prepared and sent to the sponsor?":"هل تم تجهيز الفاتورة وإرسالها للشركة الراعية؟","Event poster published on X?":"هل تم نشر بوستر الفعالية على منصة X؟","Lecture uploaded to the SSNT YouTube channel?":"هل تم رفع محاضرة اللقاء على قناة الجمعية في يوتيوب؟",
+"CME hours approved by the Saudi Commission (SCFHS)?":"هل تم اعتماد الساعات من هيئة التخصصات الصحية؟","Hotel booking confirmed?":"هل تم تأكيد حجز الفندق؟","Hotel payment transferred?":"هل تم تحويل مبلغ الفندق؟","Invoice prepared for the sponsor?":"هل تم إعداد الفاتورة للشركة الراعية؟","Invoice sent to the sponsor?":"هل تم إرسال الفاتورة للشركة الراعية؟","Extra cost for the hotel restaurant transferred?":"هل تم تحويل التكلفة الإضافية لمطعم الفندق؟",
+"Extra cost for the hotel restaurant (additional attendees)?":"هل توجد تكلفة إضافية لمطعم الفندق (حضور إضافي)؟","Extra cost amount (SAR)":"مبلغ التكلفة الإضافية (ريال)","Extra cost transfer to the hotel":"تحويل التكلفة الإضافية للفندق",
+"Extra restaurant cost transfer pending":"تحويل التكلفة الإضافية لمطعم الفندق معلّق","Transfer the extra restaurant cost to the hotel":"تحويل التكلفة الإضافية لمطعم الفندق",
+"Follow-up notes":"ملاحظات المتابعة","Add a follow-up note…":"أضف ملاحظة متابعة…","Add note":"إضافة ملاحظة","General notes":"ملاحظات عامة","No notes yet.":"لا توجد ملاحظات بعد.","Delete note":"حذف الملاحظة","Delete?":"حذف؟",
+"Customize the report":"تخصيص التقرير","Checklist (checkpoints)":"قائمة التحقق (الأسئلة)","Checkpoints to show":"الأسئلة التي تظهر في التقرير","Activities notes report":"تقرير ملاحظات الفعاليات","No notes recorded.":"لا توجد ملاحظات مسجلة.","General notes:":"ملاحظات عامة:","Note":"الملاحظة","By":"بواسطة",
+"Choose at least one section: checklist or notes.":"اختر قسمًا واحدًا على الأقل: قائمة التحقق أو الملاحظات.",
+"Sponsor confirmation email":"إيميل تأكيد الراعي","Invoice prepared":"إعداد الفاتورة","Invoice sent to the sponsor":"إرسال الفاتورة للراعي","Sponsorship amount transferred":"تحويل مبلغ الرعاية","Poster designed":"تصميم البوستر","CME hours approved":"اعتماد الساعات",
+"Hotel booking confirmed":"تأكيد حجز الفندق","Hotel payment transferred":"تحويل مبلغ الفندق","Extra restaurant cost transferred":"تحويل التكلفة الإضافية للمطعم","SCEGA approval":"موافقة هيئة المعارض والمؤتمرات","Speaker honorarium":"مكافأة المتحدث","Moderator honorarium":"مكافأة المحاور",
+"Lecture on YouTube":"المحاضرة على يوتيوب","Contract signed":"توقيع العقد","Details from the sponsor":"البيانات من الراعي","Details from SSNT members":"البيانات من أعضاء الجمعية","Extra restaurant cost":"تكلفة إضافية للمطعم","Extra cost transfer":"تحويل التكلفة الإضافية",
+"Invoice prepared and sent to the sponsor?":"هل تم تجهيز الفاتورة وإرسالها للشركة الراعية؟","Event poster published on X?":"هل تم نشر بوستر الفعالية على منصة X؟","Lecture uploaded to the SSNT YouTube channel?":"هل تم رفع محاضرة اللقاء على قناة الجمعية في يوتيوب؟",
 "Poster published on X":"تم نشر البوستر على منصة X","Publish the poster on X":"نشر البوستر على منصة X","Speaker declined online publishing":"المتحدث لم يوافق على النشر","Poster on X":"البوستر على X","prepared, not sent":"جاهزة ولم تُرسل","not prepared":"لم تُجهَّز","sent":"أُرسلت",
 "SCEGA approval obtained?":"هل تم أخذ موافقة هيئة المعارض والمؤتمرات؟",
 "Contract signed with the sponsor?":"هل تم توقيع العقد مع الشركة الراعية؟","Activity details received from the sponsor?":"هل تم استلام بيانات الفعالية من الشركة الراعية؟","Activity details received from SSNT members?":"هل تم استلام بيانات الفعالية من أعضاء الجمعية؟",
 "lecture title ":"عنوان المحاضرة","adult hospital":"مستشفى البالغين","Status":"الحالة",
+"+ Add a user":"+ إضافة مستخدم","Name (English)":"الاسم (بالإنجليزية)","Name (Arabic)":"الاسم (بالعربية)","Role (English)":"المنصب (بالإنجليزية)","Role (Arabic)":"المنصب (بالعربية)","Add user":"إضافة المستخدم",
+"e.g. Dr. Sara Ali":"مثال: Dr. Sara Ali","e.g. Scientific Committee":"مثال: Scientific Committee","Enter the name in English and Arabic.":"أدخل الاسم بالإنجليزية والعربية.","This user already exists.":"هذا المستخدم موجود مسبقًا.","Click again to remove":"اضغط مرة أخرى للإزالة",
+"Mr. Amir Farid":"أ. أمير فريد","Financial Accountant":"المحاسب المالي للجمعية",
+"Roadmap":"خارطة الطريق","Download roadmap (printable)":"تنزيل خارطة الطريق (للطباعة)","Year":"السنة","Activity types":"أنواع الأنشطة","Show amounts, invoices and payments":"إظهار المبالغ والفواتير والمدفوعات",
+"Preview: this is exactly what will be printed (A4 landscape).":"معاينة: هذا ما سيُطبع تمامًا (A4 بالعرض).","Activities, dates and sponsors, month by month":"الفعاليات وتواريخها ورعاتها، شهرًا بشهر","Year at a glance":"السنة في لمحة","Total":"الإجمالي",
+"Confirmed":"مؤكد","Invoice sent":"الفاتورة مُرسلة","Paid":"مدفوع","No activities for this selection.":"لا توجد فعاليات لهذا الاختيار.","Activity":"الفعالية",
 "Connect to the Google Sheet":"الربط مع ملف Google Sheet","One-time setup on this device. After this, everything saves and syncs automatically.":"إعداد لمرة واحدة على هذا الجهاز، وبعدها يتم الحفظ والمزامنة تلقائيًا.",
 "Google Apps Script Web app URL":"رابط تطبيق الويب من Google Apps Script","Team password":"كلمة مرور الفريق","The first person to connect chooses it":"أول من يتصل يختارها","Connect":"اتصال","Connecting…":"جارٍ الاتصال…",
 "The URL is the one you copied when you deployed the connector (see the setup guide).":"الرابط هو الذي نسخته عند نشر الموصل (راجع دليل الإعداد).","Mr. Ezbon does not need the URL: send him the invite link from the tracker, and he only types the password.":"لا يحتاج أ. إزبون إلى الرابط: أرسل له رابط الدعوة من الصفحة، ويكتب كلمة المرور فقط.",
@@ -416,8 +438,15 @@ const PAT=[
  [/^Moderator honorarium transferred — (.+)\?$/,m=>`هل تم تحويل مكافأة المحاور — ${tc(m[1])}؟`],
  [/^Missing: (.+)$/,m=>`ناقص: ${tl(m[1])}`],
  [/^(.+?): (sent(?: \(.+\))?|prepared, not sent|not prepared)$/,m=>`${m[1]}: ${tc(m[2])}`],
+ [/^(.+?) ([✓✗]) \((.+)\)$/,m=>`${tc(m[1])} ${m[2]} (${m[3]})`],
+ [/^Transfer the extra restaurant cost to the hotel \((.+)\)$/,m=>`تحويل التكلفة الإضافية لمطعم الفندق (${tc(m[1])})`],
+ [/^(.+?):$/,m=>AR[m[1]]?AR[m[1]]+":":m[0]],
  [/^sent \((.+)\)$/,m=>`أُرسلت (${m[1]})`],
  [/^Ref\. (.+)$/,m=>`المرجع: ${m[1]}`],
+ [/^Generated (\S+) · each day number in “Year at a glance” is coloured by activity type$/,m=>`أُنشئت ${m[1]} · كل رقم يوم في «السنة في لمحة» ملوّن حسب نوع الفعالية`],
+ [/^(\d{4}) Events Roadmap$/,m=>`خارطة طريق فعاليات ${m[1]}`],
+ [/^shared ×(\d+)$/,m=>`مشتركة ×${m[1]}`],
+ [/^(\d+) activities$/,m=>`${m[1]} فعاليات`],
  [/^(\d+) selected$/,m=>`${m[1]} محددة`],
  [/^(\d+(?:\.\d+)?) CME hours$/,m=>`${m[1]} ساعة تعليمية`],
  [/^Generated (\S+) · (\d+) activities$/,m=>`أُنشئ في ${m[1]} · ${m[2]} فعالية`],
@@ -491,6 +520,8 @@ const DEFC=["Amgen","AstraZeneca","Bayer","CSL","GSK","New Bridge","Novartis","S
 const coNorm=c=>{c=Object.assign({},c);if(!Array.isArray(c.contacts))c.contacts=(c.contact||c.email||c.phone)?[{name:c.contact||"",title:"",email:c.email||"",phone:c.phone||""}]:[];delete c.contact;delete c.email;delete c.phone;c.contacts=c.contacts.map(x=>Object.assign({name:"",title:"",email:"",phone:""},x));return c};
 const blankCt=()=>({name:"",title:"",email:"",phone:""});
 let CO=DEFC.map(coNorm),cdoc=null;
+const DEFU=[{name:"Eng. Nehad",nameAr:"م. نهاد",role:"Administrative Director",roleAr:"المدير الإداري"},{name:"Mr. Ezbon",nameAr:"أ. إزبون",role:"SSNT Secretary",roleAr:"سكرتير الجمعية"},{name:"Mr. Amir Farid",nameAr:"أ. أمير فريد",role:"Financial Accountant",roleAr:"المحاسب المالي للجمعية"}];
+let US=DEFU.slice(),udoc=null;
 const coOpts=(cur,withNew)=>{const names=CO.map(c=>c.name);if(cur&&!names.includes(cur))names.push(cur);return `<option value="">Choose a company…</option>`+names.map(n=>`<option value="${esc(n)}" ${n===cur?"selected":""}>${esc(n)}</option>`).join("")+(withNew?`<option value="__new">+ Add a new company…</option>`:"")};
 const tInfo=t=>TY.find(x=>x.name===t)||{name:t,format:t==="RNC"?"physical":"virtual"};
 const isV=a=>tInfo(a.type).format!=="physical";
@@ -507,7 +538,7 @@ const hasSes=a=>{const t=tInfo(a.type);return t.format==="physical"&&(t.sessions
 const blank=(type,date)=>({id:rid("a-"),type,date,endDate:"",time:"",
  info:{title:"",speaker:"",moderator:"",hospital:"",speakers:[blankSpk()]},
  sessions:{adult:{hospital:"",speaker:"",moderator:"",title:""},pediatric:{hospital:"",speaker:"",moderator:"",title:""}},
- hotel:{name:"",emailSent:false,booked:"pending",payment:"not"},
+ hotel:{name:"",emailSent:false,booked:"pending",payment:"not",extra:"no",extraAmount:"",extraPaid:"not"},log:[],
  poster:{ready:false,postedX:false},scega:{applied:false,status:"pending",ref:""},cme:{applied:false,status:"pending",hours:""},
  post:{video:false,publishOk:"pending",youtube:false,x:false,honorarium:"not",honorariumMod:"not",cmeUploaded:false},notes:""});
 const blankD=()=>({id:rid("d-"),company:"",contact:"",email:"",phone:"",amount:"",sent:false,sentDate:"",reply:"pending",confEmail:false,confDate:"",followups:[],agreement:false,invPrepared:false,invSent:false,invNo:"",invDate:"",paid:false,items:[],notes:""});
@@ -515,7 +546,7 @@ const fillObj=(a,b)=>{for(const k of Object.keys(b))if(b[k]&&typeof b[k]==="obje
 const fill=a=>{fillObj(a,blank(a.type||"Webinar",a.date||today()));
  for(const[k]of SES)a.sessions[k]=Object.assign({hospital:"",speaker:"",moderator:"",title:""},a.sessions[k]||{});
  if(!Array.isArray(a.info.speakers)||!a.info.speakers.length)a.info.speakers=[Object.assign(blankSpk(),{name:a.info.speaker||"",honorarium:a.post.honorarium||"not",publishOk:a.post.publishOk||"pending"})];
- a.info.speakers=a.info.speakers.map(x=>Object.assign(blankSpk(),x));if(a.type==="RNC"&&!a.hotel.name&&!a.hotelEdited)a.hotel.name=DEF_HOTEL;return a};
+ a.info.speakers=a.info.speakers.map(x=>Object.assign(blankSpk(),x));if(!Array.isArray(a.log))a.log=[];if(a.type==="RNC"&&!a.hotel.name&&!a.hotelEdited)a.hotel.name=DEF_HOTEL;return a};
 const DEF_HOTEL="Crowne Plaza RDC Hotel";
 const spkNames=a=>a.info.speakers.map(x=>x.name.trim()).filter(Boolean);
 const fillD=d=>{fillObj(d,blankD());if(!Array.isArray(d.followups))d.followups=[];if(!Array.isArray(d.items))d.items=[];return d};
@@ -565,6 +596,7 @@ function steps(a){
   else if(h.booked!=="yes"){hs="follow";hn="Follow up hotel booking confirmation"}
   else if(h.payment==="done"){hs="done"}
   else{hs="wait";hn=h.payment==="pending"?"Hotel payment pending":"Transfer payment to hotel"}
+  if(hs==="done"&&h.extra==="yes"&&h.extraPaid!=="done"){hs=past?"follow":"wait";hn=h.extraPaid==="pending"?"Extra restaurant cost transfer pending":"Transfer the extra restaurant cost to the hotel"+(h.extraAmount?` (${sar(h.extraAmount)})`:"")}
   out.push({k:"Hotel",st:hs,nx:hn})}else out.push({k:"Hotel",st:"na"});
  if(!isW){const s=a.scega;out.push({k:"SCEGA",st:!s.applied?"todo":s.status==="approved"?"done":s.status==="rejected"?"follow":"wait",nx:!s.applied?"Apply for SCEGA approval":s.status==="rejected"?"SCEGA rejected: revise and re-apply":"Waiting for SCEGA approval"})}else out.push({k:"SCEGA",st:"na"});
  out.push({k:"Poster",st:!a.poster.ready?"todo":a.poster.postedX?"done":"wait",nx:!a.poster.ready?"Design the poster":"Publish the poster on X"});
@@ -599,6 +631,7 @@ function removeD(id){D=D.filter(d=>d.id!==id);drop("deals",id);render()}
 function useLocal(msg){if(cols.activities)return;try{A=(JSON.parse(localStorage.getItem(LS.activities)||"[]")).map(fill)}catch(e){A=[]}
  try{D=(JSON.parse(localStorage.getItem(LS.deals)||"[]")).map(fillD)}catch(e){D=[]}
  try{const v=JSON.parse(localStorage.getItem("ssnt-types")||"null");if(Array.isArray(v)&&v.length)TY=v}catch(e){}
+ try{const v=JSON.parse(localStorage.getItem("ssnt-users")||"null");if(Array.isArray(v)&&v.length){US=v;renderUsers()}}catch(e){}
  try{const v=JSON.parse(localStorage.getItem("ssnt-cos")||"null");if(Array.isArray(v))CO=v.map(coNorm)}catch(e){}
  $("#sync").textContent=msg;$("#sync").className="note warn";typeBar();render()}
 let to=setTimeout(()=>useLocal("Shared storage did not answer. Changes are kept in this browser only."),10000);
@@ -614,6 +647,8 @@ function merge(cn,cur,fresh){const pend=new Set(Object.keys(timers).filter(k=>k.
  cols.deals.onSnapshot(sn=>{D=merge("deals",D,rd(sn).map(fillD));render()},()=>{});
  cdoc=db.collection("settings").doc("companies");
  cdoc.onSnapshot(sn=>{if($("#cosL")||coT)return;const v=sn.exists&&sn.data().list;if(Array.isArray(v))CO=JSON.parse(JSON.stringify(v)).map(coNorm)},()=>{});
+ udoc=db.collection("settings").doc("users");
+ udoc.onSnapshot(sn=>{const v=sn.exists&&sn.data().list;if(Array.isArray(v)&&v.length){US=JSON.parse(JSON.stringify(v));renderUsers()}},()=>{});
  tdoc=db.collection("settings").doc("types");
  tdoc.onSnapshot(sn=>{const v=sn.exists&&sn.data().list;if(Array.isArray(v)&&v.length)TY=JSON.parse(JSON.stringify(v));typeBar();render()},()=>{})})();
 
@@ -724,17 +759,24 @@ function openA(id){const a=actOf(id);if(!a)return;openId=id;openDeal=null;sn=0;c
   <button class="btn" id="addSpk">+ Add speaker</button>`
  :hasSes(a)?SES.map(([k,l])=>`<h4 class="sh">${l}</h4><div class="g2">${F("Hospital",`sessions.${k}.hospital`)}${F("Topic (optional)",`sessions.${k}.title`)}${F("Speaker",`sessions.${k}.speaker`)}${F("Moderator",`sessions.${k}.moderator`)}</div>`).join("")
  :`<div class="g2">${F("Hospital / venue name","info.hospital")+F("Title / theme (optional)","info.title")+F("Speaker (optional)","info.speaker")+F("Moderator (optional)","info.moderator")}</div>`}</div>
- ${isW?"":`<div class="step">${stepH("Hotel","Hotel booking")}<div class="g2">${F("Hotel name","hotel.name","text",'list="hotels"')}<datalist id="hotels"><option value="Crowne Plaza RDC Hotel"></option></datalist>${S("Hotel reply","hotel.booked",[["pending","Waiting for reply"],["proposal","Yes, replied with proposal"],["yes","Booked / confirmed"],["no","Not available"]])}</div>${C("Booking email sent to hotel","hotel.emailSent")}${S("Payment to hotel","hotel.payment",[["not","Not transferred yet"],["pending","Transfer pending"],["done","Transferred"]])}</div>
+ ${isW?"":`<div class="step">${stepH("Hotel","Hotel booking")}<div class="g2">${F("Hotel name","hotel.name","text",'list="hotels"')}<datalist id="hotels"><option value="Crowne Plaza RDC Hotel"></option></datalist>${S("Hotel reply","hotel.booked",[["pending","Waiting for reply"],["proposal","Yes, replied with proposal"],["yes","Booked / confirmed"],["no","Not available"]])}</div>${C("Booking email sent to hotel","hotel.emailSent")}${S("Payment to hotel","hotel.payment",[["not","Not transferred yet"],["pending","Transfer pending"],["done","Transferred"]])}
+ ${S("Extra cost for the hotel restaurant (additional attendees)?","hotel.extra",[["no","No"],["yes","Yes"]])}${a.hotel.extra==="yes"?`<div class="g2">${F("Extra cost amount (SAR)","hotel.extraAmount","number",'min="0" step="100" inputmode="numeric"')}${S("Extra cost transfer to the hotel","hotel.extraPaid",[["not","Not transferred yet"],["pending","Transfer pending"],["done","Transferred"]])}</div>`:""}</div>
  <div class="step">${stepH("SCEGA","SCEGA approval")}${C("Applied for SCEGA approval","scega.applied")}<div class="g2">${S("Approval status","scega.status",[["pending","Pending"],["approved","Approved"],["rejected","Rejected / returned"]])}${F("Reference no. (optional)","scega.ref")}</div></div>`}
  <div class="step">${stepH("Poster","Poster")}${C("Poster designed and ready","poster.ready")}${C("Poster published on X","poster.postedX")}</div>
  <div class="step">${stepH("CME","CME hours (Saudi Commission)")}${C("Applied on the Saudi Commission platform","cme.applied")}<div class="g2">${S("Application status","cme.status",[["pending","Pending"],["approved","Approved"],["rejected","Rejected / returned"]])}${F("CME hours","cme.hours","number",'min="0" step="0.5"')}</div></div>
  ${isW?`<div class="step">${stepH("Close-out","After the event")}${a.info.speakers.map((x,k)=>`<h4 class="sh">${esc(x.name.trim()||"Speaker "+(k+1))}</h4><div class="g2">${S("Honorarium",`info.speakers.${k}.honorarium`,HON)}${S("Approval to publish online",`info.speakers.${k}.publishOk`,[["pending","Not received yet"],["yes","Approved"],["no","Declined: do not publish"]])}</div>`).join("")}
   <h4 class="sh">${esc(a.info.moderator.trim()||"Moderator")}</h4><div class="g2">${S("Moderator honorarium","post.honorariumMod",HON)}</div>
   <h4 class="sh">Recording &amp; publishing</h4>${C("Recording received","post.video")}${C("Uploaded to YouTube","post.youtube")}${C("Posted on X","post.x")}</div>`:`<div class="step">${stepH("Close-out","After the event")}${C("CME hours uploaded for attendees on the SCFHS website","post.cmeUploaded")}<p class="hint">Saudi Commission for Health Specialties: upload attendance so attendees receive their CME hours.</p></div>`}
- <div class="step"><label class="f">Notes<textarea data-p="notes"></textarea></label></div>
+ <div class="step"><h3>Follow-up notes</h3><ul class="fu nlog" id="nlog"></ul><div class="addfu"><input id="nT" placeholder="Add a follow-up note…"><button class="btn" id="nB">Add note</button></div>
+  <label class="f" style="margin-top:12px">General notes<textarea data-p="notes"></textarea></label></div>
  <button class="btn del" id="del">Delete activity</button></div>`;
  const reo=()=>{const st=$("#drawer").scrollTop;openA(a.id);$("#drawer").scrollTop=st};
- bind(a,p=>{if(p==="type"){if(a.type==="RNC"&&!a.hotel.name&&!a.hotelEdited)a.hotel.name=DEF_HOTEL;save(a);openA(a.id);return}save(a)},p=>{
+ const nR=()=>{$("#nlog").innerHTML=a.log.map((x,i)=>`<li><b>${esc(x.date)}</b>${esc(x.note)}${x.by?` — <small>${esc(x.by)}</small>`:""} <button class="lk nd" data-nd="${i}" aria-label="Delete note">×</button></li>`).join("")||`<li class="hint">No notes yet.</li>`};
+ setTimeout(()=>{nR();
+  const add=()=>{const t=$("#nT").value.trim();if(!t)return;a.log.push({date:today(),by:ME,note:t});$("#nT").value="";save(a);nR()};
+  $("#nB").onclick=add;$("#nT").addEventListener("keydown",e=>{if(e.key==="Enter")add()});
+  $("#nlog").addEventListener("click",e=>{const b=e.target.closest("[data-nd]");if(!b)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent="Delete?";return}a.log.splice(+b.dataset.nd,1);save(a);nR()})},0);
+ bind(a,p=>{if(p==="hotel.extra"){save(a);reo();return}if(p==="type"){if(a.type==="RNC"&&!a.hotel.name&&!a.hotelEdited)a.hotel.name=DEF_HOTEL;save(a);openA(a.id);return}save(a)},p=>{
   if(p==="hotel.name")a.hotelEdited=true;
   if(p==="hotel.booked"&&a.hotel.booked!=="pending"&&!a.hotel.emailSent){a.hotel.emailSent=true;setV("hotel.emailSent",true)}
   if(p==="scega.status"&&a.scega.status!=="pending"&&!a.scega.applied){a.scega.applied=true;setV("scega.applied",true)}
@@ -898,43 +940,56 @@ const RCSS=`.rpt{font:13px/1.45 Arial,"IBM Plex Sans Arabic",sans-serif;color:#1
 .rpt .rq td:first-child{width:24px;color:#8a979f;font-size:11px}.rpt .rq td.mk{width:46px;text-align:center}.rpt .rq td.nt{color:#5b6770;font-size:11.5px;width:38%}
 .rpt .rq tr.rno td:nth-child(2){color:#121212}.rpt .rq tr.rok td:nth-child(2){color:#3d4a52}
 .rpt .mk2{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;vertical-align:middle}.rpt .mk-ok{background:#1d7a46}.rpt .mk-no{background:#e3120b}.rpt .mk2 svg{width:14px;height:14px}
-.rpt .empty2{color:#5b6770;padding:30px 0;text-align:center}`;
+.rpt .empty2{color:#5b6770;padding:30px 0;text-align:center}
+.rpt .rnotes{padding:8px 14px 12px;border-top:1px dashed #c9d3d9}.rpt .rnotes h4{margin:2px 0 6px;font:bold 12.5px Arial,"IBM Plex Sans Arabic",sans-serif;color:#3d4a52}.rpt .rnotes .rq td{font-size:12px}.rpt .nd2{white-space:nowrap;width:86px;color:#3d4a52}.rpt .gn{margin:8px 0 0;font-size:12px;color:#121212;white-space:pre-wrap}`;
 const MK={y:'<span class="mk2 mk-ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>',
  n:'<span class="mk2 mk-no"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>'};
 const TYC=t=>{const i=TY.findIndex(x=>x.name===t);return [["#e3f1fb","#2e6f8e"],["#e6f4ea","#1d6b3f"],["#fdeee3","#b5541a"],["#efe6f6","#6b3d8f"],["#fbe6ef","#a0325f"],["#e8ebf8","#3f4f94"]][(i<0?0:i)%6]};
-function checks(a){const sp=dealsOf(a),isW=isV(a),ses=hasSes(a),out=[];
+const CKS=[["email","Sponsor confirmation email"],["invPrep","Invoice prepared"],["invSent","Invoice sent to the sponsor"],["paid","Sponsorship amount transferred"],["poster","Poster designed"],["posterX","Poster published on X"],["cme","CME hours approved"],
+ ["hotelBook","Hotel booking confirmed"],["hotelPay","Hotel payment transferred"],["hotelExtra","Extra restaurant cost transferred"],["scega","SCEGA approval"],["honSpk","Speaker honorarium"],["honMod","Moderator honorarium"],["youtube","Lecture on YouTube"],
+ ["contract","Contract signed"],["dataSp","Details from the sponsor"],["dataMem","Details from SSNT members"]];
+function checks(a){const sp=dealsOf(a),isW=isV(a),ses=hasSes(a),out=[],P=(k,q,ok,note)=>out.push({k,q,ok,note:note||""});
  const all=f=>sp.length>0&&sp.every(({d})=>f(d));
  const per=f=>sp.length?sp.map(({d})=>`${d.company||"Unnamed"} ${f(d)?"✓":"✗"}`).join(" · "):"No sponsor yet";
- out.push({q:"Sponsor confirmation email received?",ok:all(d=>d.confEmail),note:per(d=>d.confEmail)});
- out.push({q:"Invoice prepared and sent to the sponsor?",ok:all(d=>d.invSent),note:sp.length?sp.map(({d})=>`${d.company||"Unnamed"}: ${d.invSent?"sent"+(d.invNo?" ("+d.invNo+")":""):d.invPrepared?"prepared, not sent":"not prepared"}`).join(" · "):"No sponsor yet"});
- out.push({q:"Sponsorship amount transferred by the sponsor?",ok:all(d=>d.paid),note:sp.length?sp.map(({d})=>`${d.company||"Unnamed"}: ${d.amount?sar(d.amount):"—"} ${d.paid?"✓":"✗"}`).join(" · "):"No sponsor yet"});
- out.push({q:"Poster designed?",ok:!!a.poster.ready,note:""});
- out.push({q:"Event poster published on X?",ok:!!a.poster.postedX,note:""});
- out.push({q:"CME hours approved by the Saudi Commission (SCFHS)?",ok:a.cme.status==="approved",note:a.cme.status==="approved"&&a.cme.hours?`${a.cme.hours} CME hours`:a.cme.applied?"Applied, waiting":""});
- if(!isW){out.push({q:"Hotel booking confirmed?",ok:a.hotel.booked==="yes",note:a.hotel.name||""});
-  out.push({q:"Hotel payment transferred?",ok:a.hotel.payment==="done",note:a.hotel.payment==="pending"?"Transfer pending":""});
-  out.push({q:"SCEGA approval obtained?",ok:a.scega.status==="approved",note:a.scega.status==="approved"?(a.scega.ref?"Ref. "+a.scega.ref:""):a.scega.applied?"Applied, waiting":""})}
- if(isW){a.info.speakers.forEach((x,k)=>out.push({q:`Speaker honorarium transferred — ${x.name.trim()||"Speaker "+(k+1)}?`,ok:x.honorarium==="done",note:x.honorarium==="pending"?"Transfer pending":""}));
-  out.push({q:`Moderator honorarium transferred — ${a.info.moderator.trim()||"Moderator"}?`,ok:a.post.honorariumMod==="done",note:a.post.honorariumMod==="pending"?"Transfer pending":""});
-  out.push({q:"Lecture uploaded to the SSNT YouTube channel?",ok:!!a.post.youtube,note:a.info.speakers.some(x=>x.publishOk==="no")?"Speaker declined online publishing":""})}
- if(!isW&&!ses)out.push({q:"Contract signed with the sponsor?",ok:all(d=>d.agreement),note:per(d=>d.agreement)});
+ P("email","Sponsor confirmation email received?",all(d=>d.confEmail),per(d=>d.confEmail));
+ P("invPrep","Invoice prepared for the sponsor?",all(d=>d.invPrepared||d.invSent),sp.length?sp.map(({d})=>`${d.company||"Unnamed"} ${d.invPrepared||d.invSent?"✓":"✗"}${d.invNo?" ("+d.invNo+")":""}`).join(" · "):"No sponsor yet");
+ P("invSent","Invoice sent to the sponsor?",all(d=>d.invSent),sp.length?sp.map(({d})=>`${d.company||"Unnamed"} ${d.invSent?"✓":"✗"}${d.invSent&&d.invDate?" ("+d.invDate+")":""}`).join(" · "):"No sponsor yet");
+ P("paid","Sponsorship amount transferred by the sponsor?",all(d=>d.paid),sp.length?sp.map(({d})=>`${d.company||"Unnamed"}: ${d.amount?sar(d.amount):"—"} ${d.paid?"✓":"✗"}`).join(" · "):"No sponsor yet");
+ P("poster","Poster designed?",!!a.poster.ready);
+ P("posterX","Event poster published on X?",!!a.poster.postedX);
+ P("cme","CME hours approved by the Saudi Commission (SCFHS)?",a.cme.status==="approved",a.cme.status==="approved"&&a.cme.hours?`${a.cme.hours} CME hours`:a.cme.applied?"Applied, waiting":"");
+ if(!isW){const h=a.hotel;P("hotelBook","Hotel booking confirmed?",h.booked==="yes",h.name);
+  P("hotelPay","Hotel payment transferred?",h.payment==="done",h.payment==="pending"?"Transfer pending":"");
+  if(h.extra==="yes")P("hotelExtra","Extra cost for the hotel restaurant transferred?",h.extraPaid==="done",[h.extraAmount?sar(h.extraAmount):"",h.extraPaid==="pending"?"Transfer pending":""].filter(Boolean).join(" · "));
+  P("scega","SCEGA approval obtained?",a.scega.status==="approved",a.scega.status==="approved"?(a.scega.ref?"Ref. "+a.scega.ref:""):a.scega.applied?"Applied, waiting":"")}
+ if(isW){a.info.speakers.forEach((x,k)=>P("honSpk",`Speaker honorarium transferred — ${x.name.trim()||"Speaker "+(k+1)}?`,x.honorarium==="done",x.honorarium==="pending"?"Transfer pending":""));
+  P("honMod",`Moderator honorarium transferred — ${a.info.moderator.trim()||"Moderator"}?`,a.post.honorariumMod==="done",a.post.honorariumMod==="pending"?"Transfer pending":"");
+  P("youtube","Lecture uploaded to the SSNT YouTube channel?",!!a.post.youtube,a.info.speakers.some(x=>x.publishOk==="no")?"Speaker declined online publishing":"")}
+ if(!isW&&!ses)P("contract","Contract signed with the sponsor?",all(d=>d.agreement),per(d=>d.agreement));
  if(isW){const i=a.info,miss=[];if(!i.title.trim())miss.push("lecture title");if(!spkNames(a).length||i.speakers.some(x=>!x.name.trim()))miss.push("speaker");if(!i.moderator.trim())miss.push("moderator");
-  out.push({q:"Activity details received from the sponsor?",ok:!miss.length,note:miss.length?"Missing: "+miss.join(", "):""})}
+  P("dataSp","Activity details received from the sponsor?",!miss.length,miss.length?"Missing: "+miss.join(", "):"")}
  if(ses){const miss=[];for(const[k,l]of SES){const x=a.sessions[k];for(const f of["hospital","speaker","moderator"])if(!x[f].trim())miss.push(l.split(" ")[0].toLowerCase()+" "+f)}
-  out.push({q:"Activity details received from SSNT members?",ok:!miss.length,note:miss.length?"Missing: "+miss.join(", "):""})}
+  P("dataMem","Activity details received from SSNT members?",!miss.length,miss.length?"Missing: "+miss.join(", "):"")}
  return out}
+let RCFG={checklist:true,notes:false,hide:{}};try{Object.assign(RCFG,JSON.parse(localStorage.getItem("ssnt-repcfg")||"{}"))}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem("ssnt-repcfg",JSON.stringify(RCFG))}catch(e){}};
+function notesOf(a){const L=a.log.map(x=>({date:x.date,by:x.by||"",note:x.note,src:""}));
+ for(const{d}of dealsOf(a))for(const f of d.followups)L.push({date:f.date,by:"",note:f.note,src:d.company||"Sponsor"});
+ return L.sort((x,y)=>(x.date||"").localeCompare(y.date||""))}
 const actTitle=a=>isV(a)?(a.info.title||"Lecture title to be confirmed"):hasSes(a)?`Adult: ${a.sessions.adult.hospital||"TBC"} · Pediatric: ${a.sessions.pediatric.hospital||"TBC"}`:(a.info.title||a.info.hospital||"Hospital / venue to be confirmed");
 const SEL=new Set();let selSet=false;try{const v=JSON.parse(localStorage.getItem("ssnt-repacts")||"null");if(Array.isArray(v)){v.forEach(x=>SEL.add(x));selSet=true}}catch(e){}
 const saveSel=()=>{try{localStorage.setItem("ssnt-repacts",JSON.stringify([...SEL]))}catch(e){}};
 function reportHTML(){const R=A.filter(a=>SEL.has(a.id)).sort((x,y)=>x.date.localeCompare(y.date));
- const head=`<div class="rhead"><div><p class="pb2">SSNT · Saudi Society of Nephrology and Transplantation</p><h2>Activities checklist report</h2><p class="rn">Generated ${esc(today())} · ${R.length} activities</p></div><div class="leg"><span>${MK.y} Done</span><span>${MK.n} Not yet</span></div></div>`;
+ const head=`<div class="rhead"><div><p class="pb2">SSNT · Saudi Society of Nephrology and Transplantation</p><h2>${RCFG.checklist?"Activities checklist report":"Activities notes report"}</h2><p class="rn">Generated ${esc(today())} · ${R.length} activities</p></div>${RCFG.checklist?`<div class="leg"><span>${MK.y} Done</span><span>${MK.n} Not yet</span></div>`:""}</div>`;
  if(!R.length)return head+`<p class="empty2">Choose the activities to include.</p>`;
- return head+R.map(a=>{const C=checks(a),ok=C.filter(c=>c.ok).length,[bg,fg]=TYC(a.type),d=pd(a.date);
+ if(!RCFG.checklist&&!RCFG.notes)return head+`<p class="empty2">Choose at least one section: checklist or notes.</p>`;
+ return head+R.map(a=>{const C=checks(a).filter(c=>!RCFG.hide[c.k]),ok=C.filter(c=>c.ok).length,[bg,fg]=TYC(a.type),d=pd(a.date);
+  const N=notesOf(a);const notes=RCFG.notes?`<div class="rnotes"><h4>Follow-up notes</h4>${N.length?`<table class="rq"><thead><tr><th>Date</th><th>Note</th><th>By</th></tr></thead><tbody>${N.map(x=>`<tr><td class="nd2">${esc(x.date)}</td><td>${x.src?`<b>${esc(x.src)}:</b> `:""}${esc(x.note)}</td><td class="nt">${esc(x.by)}</td></tr>`).join("")}</tbody></table>`:`<p class="rn">No notes recorded.</p>`}${a.notes.trim()?`<p class="gn"><b>General notes:</b> ${esc(a.notes)}</p>`:""}</div>`:"";
   return `<section class="rc" data-aid="${esc(a.id)}" style="--bg:${bg};--fg:${fg}"><header class="rch">
    <div class="rcd"><b>${hasEnd(a)&&pd(a.endDate).getMonth()===d.getMonth()?d.getDate()+"–"+pd(a.endDate).getDate():d.getDate()}</b><span>${MON[d.getMonth()]} ${d.getFullYear()}</span></div>
    <div class="rct"><span class="rty">${esc(a.type)}</span><h3>${esc(actTitle(a))}</h3><p>${esc(spText(a))}</p></div>
-   <div class="rcs"><b>${ok}/${C.length}</b><span>complete</span><i><em style="width:${Math.round(ok/C.length*100)}%"></em></i></div></header>
-   <table class="rq"><thead><tr><th>#</th><th>Checkpoint</th><th>Status</th><th>Details</th></tr></thead><tbody>${C.map((c,i)=>`<tr class="${c.ok?"rok":"rno"}"><td>${i+1}</td><td>${esc(c.q)}</td><td class="mk">${c.ok?MK.y:MK.n}</td><td class="nt">${esc(c.note||"")}</td></tr>`).join("")}</tbody></table></section>`}).join("")}
+   ${RCFG.checklist&&C.length?`<div class="rcs"><b>${ok}/${C.length}</b><span>complete</span><i><em style="width:${Math.round(ok/C.length*100)}%"></em></i></div>`:""}</header>
+   ${RCFG.checklist&&C.length?`<table class="rq"><thead><tr><th>#</th><th>Checkpoint</th><th>Status</th><th>Details</th></tr></thead><tbody>${C.map((c,i)=>`<tr class="${c.ok?"rok":"rno"}"><td>${i+1}</td><td>${esc(c.q)}</td><td class="mk">${c.ok?MK.y:MK.n}</td><td class="nt">${esc(c.note||"")}</td></tr>`).join("")}</tbody></table>`:""}`+notes+`</section>`}).join("")}
 const q2=v=>`"${String(tr(v)??"").replace(/"/g,'""')}"`;
 function report(){
  if(!selSet){A.filter(a=>status(a).st==="follow").forEach(a=>SEL.add(a.id));if(!SEL.size)A.forEach(a=>SEL.add(a.id));selSet=true}
@@ -944,9 +999,14 @@ function report(){
  $("#rep").innerHTML=`<div class="acts" style="margin-top:16px"><button class="btn" id="back">← Back to tracker</button><button class="btn pri" id="pv">Print preview</button><button class="btn" id="dl">Download report (printable)</button><button class="btn" id="csv">Activities CSV</button><button class="btn" id="csv2">Sponsors CSV</button></div><p class="note" id="dlm"></p>
  <div class="rgrid"><div class="rsel"><b>Choose the activities to print</b><span class="note" id="selN"></span>
   <div class="qs">${groups.map(([k,l])=>`<button class="btn" data-g="${esc(k)}">${esc(l)}</button>`).join("")}</div>
-  <div class="rlist" id="rlist">${listHTML()}</div></div>
+  <div class="rlist" id="rlist">${listHTML()}</div>
+  <div class="rcfg"><b>Customize the report</b>
+   <label class="ck"><input type="checkbox" data-cf="checklist" ${RCFG.checklist?"checked":""}>Checklist (checkpoints)</label>
+   <label class="ck"><input type="checkbox" data-cf="notes" ${RCFG.notes?"checked":""}>Follow-up notes</label>
+   <details><summary>Checkpoints to show</summary><div class="ckl">${CKS.map(([k,l])=>`<label class="ck"><input type="checkbox" data-ck="${k}" ${RCFG.hide[k]?"":"checked"}>${l}</label>`).join("")}</div></details></div></div>
   <div class="rprev"><div class="paper rpt" id="repBody">${reportHTML()}</div></div></div>`;
  const upd=()=>{$("#repBody").innerHTML=reportHTML();$("#selN").textContent=`${SEL.size} selected`;saveSel()};upd();
+ $("#rep .rcfg").addEventListener("change",e=>{const t=e.target;if(t.dataset.cf){RCFG[t.dataset.cf]=t.checked}else if(t.dataset.ck){if(t.checked)delete RCFG.hide[t.dataset.ck];else RCFG.hide[t.dataset.ck]=true}else return;saveCfg();upd()});
  $("#rlist").addEventListener("change",e=>{const id=e.target.dataset.sel;if(!id)return;if(e.target.checked)SEL.add(id);else SEL.delete(id);upd()});
  $("#rep .qs").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=groups.find(x=>x[0]===b.dataset.g);SEL.clear();g[2]().forEach(a=>SEL.add(a.id));for(const c of document.querySelectorAll("[data-sel]"))c.checked=SEL.has(c.dataset.sel);upd()});
  $("#back").onclick=()=>{document.body.classList.remove("showrep");location.hash=""};
@@ -956,24 +1016,81 @@ function report(){
   document.body.appendChild(w);document.body.style.overflow="hidden";
   const shut=()=>{w.remove();document.body.style.overflow=""};$("#pvx").onclick=shut;$("#pvdl").onclick=()=>{$("#dl").click()};w.addEventListener("click",e=>{if(e.target===w)shut()})};
  $("#dl").onclick=()=>{const tmp=printBody();dl(`SSNT Activities Report ${today()}.html`,`<!DOCTYPE html><html lang="${LANG}" dir="${LANG==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>SSNT Activities Report</title><style>body{margin:0;background:#fff}.rpt{padding:24px 28px;max-width:900px;margin:0 auto}${RCSS}@page{size:A4 portrait;margin:12mm}@media print{.rpt{padding:0}}</style></head><body><div class="rpt">${tmp.innerHTML}</div><script>window.print&&setTimeout(()=>window.print(),400)<\/script></body></html>`,"text/html")};
- $("#csv").onclick=()=>{const H=["Date","End date","Type","Format","Talk sponsor","Logo sponsors","Title","Speakers","Moderator","Hospital / venue","Adult hospital","Adult speaker","Adult moderator","Pediatric hospital","Pediatric speaker","Pediatric moderator","Hotel","Hotel email sent","Hotel booked","Hotel payment","SCEGA applied","SCEGA status","Poster ready","Poster on X","CME applied","CME status","CME hours","CME uploaded for attendees (SCFHS)","Speaker honorarium","Moderator honorarium","Recording","Speaker approval to publish","YouTube","X","Status","Next action"];
-  const rows=reportData().map(({a,s})=>{const sp=dealsOf(a),ph=!isV(a);return[a.date,hasEnd(a)?a.endDate:"",a.type,ph?"Physical":"Virtual",sp.filter(x=>x.role==="talk").map(x=>x.d.company).join("; "),sp.filter(x=>x.role!=="talk").map(x=>x.d.company).join("; "),a.info.title,isV(a)?spkNames(a).join("; "):a.info.speaker,a.info.moderator,hasSes(a)?"":a.info.hospital,...(hasSes(a)?SES.flatMap(([k])=>[a.sessions[k].hospital,a.sessions[k].speaker,a.sessions[k].moderator]):["","","","","",""]),ph?a.hotel.name:"",ph?(a.hotel.emailSent?"Yes":"No"):"",ph?a.hotel.booked:"",ph?a.hotel.payment:"",ph?(a.scega.applied?"Yes":"No"):"",ph?a.scega.status:"",a.poster.ready?"Yes":"No",a.poster.postedX?"Yes":"No",a.cme.applied?"Yes":"No",a.cme.status,a.cme.hours,ph?(a.post.cmeUploaded?"Yes":"No"):"",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+x.honorarium).join("; "),ph?"":a.post.honorariumMod,ph?"":a.post.video?"Yes":"No",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+x.publishOk).join("; "),ph?"":a.post.youtube?"Yes":"No",ph?"":a.post.x?"Yes":"No",s.st,s.nx].map(q2).join(",")});
+ $("#csv").onclick=()=>{const H=["Date","End date","Type","Format","Talk sponsor","Logo sponsors","Title","Speakers","Moderator","Hospital / venue","Adult hospital","Adult speaker","Adult moderator","Pediatric hospital","Pediatric speaker","Pediatric moderator","Hotel","Hotel email sent","Hotel booked","Hotel payment","Extra restaurant cost","Extra cost amount","Extra cost transfer","SCEGA applied","SCEGA status","Poster ready","Poster on X","CME applied","CME status","CME hours","CME uploaded for attendees (SCFHS)","Speaker honorarium","Moderator honorarium","Recording","Speaker approval to publish","YouTube","X","Status","Next action"];
+  const rows=reportData().map(({a,s})=>{const sp=dealsOf(a),ph=!isV(a);return[a.date,hasEnd(a)?a.endDate:"",a.type,ph?"Physical":"Virtual",sp.filter(x=>x.role==="talk").map(x=>x.d.company).join("; "),sp.filter(x=>x.role!=="talk").map(x=>x.d.company).join("; "),a.info.title,isV(a)?spkNames(a).join("; "):a.info.speaker,a.info.moderator,hasSes(a)?"":a.info.hospital,...(hasSes(a)?SES.flatMap(([k])=>[a.sessions[k].hospital,a.sessions[k].speaker,a.sessions[k].moderator]):["","","","","",""]),ph?a.hotel.name:"",ph?(a.hotel.emailSent?"Yes":"No"):"",ph?a.hotel.booked:"",ph?a.hotel.payment:"",ph?a.hotel.extra:"",ph?a.hotel.extraAmount:"",ph?a.hotel.extraPaid:"",ph?(a.scega.applied?"Yes":"No"):"",ph?a.scega.status:"",a.poster.ready?"Yes":"No",a.poster.postedX?"Yes":"No",a.cme.applied?"Yes":"No",a.cme.status,a.cme.hours,ph?(a.post.cmeUploaded?"Yes":"No"):"",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+x.honorarium).join("; "),ph?"":a.post.honorariumMod,ph?"":a.post.video?"Yes":"No",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+x.publishOk).join("; "),ph?"":a.post.youtube?"Yes":"No",ph?"":a.post.x?"Yes":"No",s.st,s.nx].map(q2).join(",")});
   dl(`SSNT Activities ${today()}.csv`,"﻿"+[H.map(q2).join(","),...rows].join("\r\n"),"text/csv")};
  $("#csv2").onclick=()=>{const H=["Sponsor","Contact","Email","Mobile","Amount SAR","Activities (role)","Proposal sent","Sent on","Reply","Confirmation email","Confirmation date","Follow-ups","Agreement signed","Invoice prepared","Invoice no.","Invoice sent","Invoice sent on","Amount transferred","Status","Next action"];
   const rows=D.map(d=>{const s=dealStatus(d);return[d.company,d.contact,d.email,d.phone,d.amount,d.items.map(i=>{const a=actOf(i.aid);return a?`${a.date} ${a.type} (${i.role})`:""}).filter(Boolean).join("; "),d.sent?"Yes":"No",d.sentDate,d.reply,d.confEmail?"Yes":"No",d.confDate,d.followups.length,d.agreement?"Yes":"No",d.invPrepared?"Yes":"No",d.invNo,d.invSent?"Yes":"No",d.invDate,d.paid?"Yes":"No",s.st,s.nx].map(q2).join(",")});
   dl(`SSNT Sponsors ${today()}.csv`,"﻿"+[H.map(q2).join(","),...rows].join("\r\n"),"text/csv")}}
-async function dl(filename,text,type){const m=$("#dlm");try{const d=await claude.use("downloads");if(!d){m.textContent="Downloads are not available in this view.";return}
+async function dl(filename,text,type,msgEl){const m=msgEl||$("#dlm");try{const d=await claude.use("downloads");if(!d){m.textContent="Downloads are not available in this view.";return}
  await d.save({filename,data:new Blob([text],{type})});m.textContent="Saved "+filename+(type==="text/html"?". Open it in your browser and print, or save as PDF.":"")}catch(e){m.textContent="Download was not completed."}}
-document.getElementById("rcss").textContent=RCSS;
+const RMCSS=`.rm{font:12.5px/1.45 Arial,"IBM Plex Sans Arabic",sans-serif;color:#121212;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rm .rmh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:14px;border-bottom:4px solid #1f3864}
+.rm .pb2{font-weight:bold;color:#e3120b;margin:0 0 4px;font-size:12px;letter-spacing:.02em}.rm h1{font:bold 30px/1.1 Arial,"IBM Plex Sans Arabic",sans-serif;margin:0;color:#1f3864}.rm .sub{margin:6px 0 0;color:#5b6770;font-size:13px}
+.rm .tiles{display:flex;gap:8px}.rm .tile{min-width:84px;text-align:center;border-radius:10px;padding:8px 10px;background:var(--bg);border-top:4px solid var(--fg)}.rm .tile b{display:block;font-size:24px;line-height:1.05;color:var(--fg)}.rm .tile span{font-size:11px;color:#3d4a52;font-weight:bold}
+.rm h3{font:bold 14px Arial,"IBM Plex Sans Arabic",sans-serif;color:#1f3864;margin:18px 0 8px}
+.rm .yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}.rm .mo{border:1px solid #dfe5e9;border-radius:8px;min-height:92px;padding:6px 5px;background:#fafbfc}.rm .mo.e{background:#f3f4f5;opacity:.6}
+.rm .mo b{display:block;font-size:11px;color:#1f3864;text-align:center;margin-bottom:4px}.rm .mo .pl{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}.rm .pill{display:inline-block;min-width:22px;text-align:center;border-radius:5px;padding:2px 5px;margin:3px 0;font-size:10.5px;font-weight:bold;background:var(--bg);color:var(--fg);border-inline-start:3px solid var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm .mb{display:flex;align-items:baseline;gap:10px;background:#1f3864;color:#fff;border-radius:8px 8px 0 0;padding:7px 12px;margin-top:14px;break-after:avoid}.rm .mb b{font-size:14px}.rm .mb span{font-size:11.5px;opacity:.85}
+.rm table{width:100%;border-collapse:collapse;border:1px solid #dfe5e9;border-top:0}.rm th{background:#f4f6f8;color:#3d4a52;font-size:10.5px;text-align:start;padding:5px 9px;border-bottom:1px solid #dfe5e9}
+.rm td{padding:7px 9px;border-bottom:1px solid #eef1f3;vertical-align:top}.rm tr{break-inside:avoid}.rm tbody tr:nth-child(even) td{background:#fbfcfd}
+.rm .dt2{white-space:nowrap;width:90px}.rm .dt2 b{font-size:15px;color:#1f3864}.rm .dt2 span{display:block;font-size:10.5px;color:#5b6770}.rm .chip{display:inline-block;border-radius:99px;padding:2px 9px;font-size:10.5px;font-weight:bold;background:var(--bg);color:var(--fg);white-space:nowrap}
+.rm .ev b{display:block;font-size:12.5px}.rm .ev span{font-size:11px;color:#5b6770}.rm .sp{display:flex;align-items:center;gap:6px;margin:1px 0;white-space:nowrap}.rm .sp em{font-style:normal;font-size:10px;color:#5b6770}.rm .sp .am{color:#3d4a52;font-size:11px}
+.rm .ok,.rm .no{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;color:#fff;font-size:10px;font-weight:bold}.rm .ok{background:#1d7a46}.rm .no{background:#e3120b}
+.rm .none{color:#9aa5ad;font-style:italic}.rm .ft{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:#5b6770;font-size:11px;flex-wrap:wrap}.rm .lg{display:flex;gap:12px;flex-wrap:wrap}`;
+document.getElementById("rcss").textContent=RCSS+RMCSS;
+// ---- roadmap ----
+
+let RMO={types:null,money:true,year:null};try{Object.assign(RMO,JSON.parse(localStorage.getItem("ssnt-rmo")||"{}"))}catch(e){}
+const saveRmo=()=>{try{localStorage.setItem("ssnt-rmo",JSON.stringify(RMO))}catch(e){}};
+function roadmapHTML(){const years=[...new Set(A.map(a=>a.date.slice(0,4)))].sort();const Y=RMO.year&&years.includes(RMO.year)?RMO.year:(years.includes("2027")?"2027":years[years.length-1]||String(new Date().getFullYear()));
+ const types=RMO.types||TY.map(t=>t.name);const R=A.filter(a=>a.date.startsWith(Y)&&types.includes(a.type)).sort((x,y)=>x.date.localeCompare(y.date));
+ const tiles=TY.filter(t=>types.includes(t.name)).map(t=>{const[bg,fg]=TYC(t.name);return`<div class="tile" style="--bg:${bg};--fg:${fg}"><b>${R.filter(a=>a.type===t.name).length}</b><span>${esc(t.name)}</span></div>`}).join("")+`<div class="tile" style="--bg:#e8ecf3;--fg:#1f3864"><b>${R.length}</b><span>Total</span></div>`;
+ const yr=MON.map((m,i)=>{const L=R.filter(a=>pd(a.date).getMonth()===i);return`<div class="mo${L.length?"":" e"}"><b>${m.slice(0,3)}</b><div class="pl">${L.map(a=>{const[bg,fg]=TYC(a.type);return`<span class="pill" style="--bg:${bg};--fg:${fg}" title="${esc(a.type)}">${pd(a.date).getDate()}${hasEnd(a)&&a.endDate?"–"+pd(a.endDate).getDate():""}</span>`}).join("")}</div></div>`}).join("");
+ const sponsorCell=a=>{const sp=dealsOf(a);if(!sp.length)return`<span class="none">No sponsor yet</span>`;
+  return sp.map(({d,role})=>`<div class="sp"><b>${esc(d.company||"Unnamed")}</b><em>${role==="talk"?"talk":"logo"}</em>${RMO.money?`<span class="am">${d.amount?esc(sar(d.amount)):""}${d.items.length>1?` · shared ×${d.items.length}`:""}</span>`:""}</div>`).join("")};
+ const st=(ok)=>ok?`<span class="ok">✓</span>`:`<span class="no">✗</span>`;
+ let det="";for(let i=0;i<12;i++){const L=R.filter(a=>pd(a.date).getMonth()===i);if(!L.length)continue;
+  det+=`<div class="mb"><b>${MON[i]} ${Y}</b><span>${L.length} ${L.length>1?"activities":"activity"}</span></div><table><thead><tr><th>Date</th><th>Type</th><th>Activity</th><th>Sponsors</th>${RMO.money?"<th>Confirmed</th><th>Invoice sent</th><th>Paid</th>":""}</tr></thead><tbody>${L.map(a=>{const d=pd(a.date),[bg,fg]=TYC(a.type),sp=dealsOf(a);
+   const all=f=>sp.length>0&&sp.every(({d})=>f(d));
+   const sub=isV(a)?[spkNames(a).length?(spkNames(a).length>1?"Speakers: ":"Speaker: ")+spkNames(a).join(", "):"",a.info.moderator?"Moderator: "+a.info.moderator:""].filter(Boolean).join(" · "):hasSes(a)?[a.sessions.adult.speaker&&"Adult: "+a.sessions.adult.speaker,a.sessions.pediatric.speaker&&"Pediatric: "+a.sessions.pediatric.speaker].filter(Boolean).join(" · "):(a.info.hospital&&a.info.title?a.info.hospital:"");
+   return`<tr><td class="dt2"><b>${esc(aDate(a))}</b><span>${hasEnd(a)?"":DAY[d.getDay()]}</span></td><td><span class="chip" style="--bg:${bg};--fg:${fg}">${esc(a.type)}</span></td><td class="ev"><b>${esc(actTitle(a))}</b>${sub?`<span>${esc(sub)}</span>`:""}</td><td>${sponsorCell(a)}</td>${RMO.money?`<td>${sp.length?st(all(d=>d.confEmail)):"—"}</td><td>${sp.length?st(all(d=>d.invSent)):"—"}</td><td>${sp.length?st(all(d=>d.paid)):"—"}</td>`:""}</tr>`}).join("")}</tbody></table>`}
+ return`<div class="rm"><header class="rmh"><div><p class="pb2">SSNT · Saudi Society of Nephrology and Transplantation</p><h1>${esc(Y)} Events Roadmap</h1><p class="sub">Activities, dates and sponsors, month by month</p></div><div class="tiles">${tiles}</div></header>
+  <h3>Year at a glance</h3><div class="yr">${yr}</div>${det||`<p class="none" style="margin-top:20px">No activities for this selection.</p>`}
+  <div class="ft"><span>Generated ${esc(today())} · each day number in “Year at a glance” is coloured by activity type</span><div class="lg">${TY.filter(t=>types.includes(t.name)).map(t=>{const[bg,fg]=TYC(t.name);return`<span class="chip" style="--bg:${bg};--fg:${fg}">${esc(t.full||t.name)}</span>`}).join("")}</div></div></div>`}
+function roadmap(){const years=[...new Set(A.map(a=>a.date.slice(0,4)))].sort();const types=RMO.types||TY.map(t=>t.name);
+ $("#rmap").innerHTML=`<div class="acts" style="margin-top:16px"><button class="btn" id="rmBack">← Back to tracker</button><button class="btn pri" id="rmDl">Download roadmap (printable)</button></div><p class="note" id="rmM"></p>
+ <div class="rmo"><label class="f">Year<select id="rmY">${years.map(y=>`<option ${y===(RMO.year||(years.includes("2027")?"2027":years[years.length-1]))?"selected":""}>${esc(y)}</option>`).join("")}</select></label>
+  <div><span class="f">Activity types</span><div class="rg">${TY.map(t=>`<label class="ck"><input type="checkbox" data-rt="${esc(t.name)}" ${types.includes(t.name)?"checked":""}>${esc(t.name)}</label>`).join("")}</div></div>
+  <label class="ck"><input type="checkbox" id="rmMoney" ${RMO.money?"checked":""}>Show amounts, invoices and payments</label></div>
+ <p class="note">Preview: this is exactly what will be printed (A4 landscape).</p>
+ <div class="rmwrap"><div class="paper rmp" id="rmBody">${roadmapHTML()}</div></div>`;
+ const upd=()=>{saveRmo();$("#rmBody").innerHTML=roadmapHTML()};
+ $("#rmY").onchange=e=>{RMO.year=e.target.value;upd()};
+ $("#rmMoney").onchange=e=>{RMO.money=e.target.checked;upd()};
+ for(const c of document.querySelectorAll("[data-rt]"))c.onchange=()=>{RMO.types=[...document.querySelectorAll("[data-rt]")].filter(x=>x.checked).map(x=>x.dataset.rt);upd()};
+ $("#rmBack").onclick=()=>{document.body.classList.remove("showmap");location.hash=""};
+ $("#rmDl").onclick=()=>{const tmp=document.createElement("div");tmp.innerHTML=roadmapHTML();if(LANG==="ar"){trBusy=true;try{translateTree(tmp)}finally{trBusy=false}}
+  dl(`SSNT Roadmap ${today()}.html`,`<!DOCTYPE html><html lang="${LANG}" dir="${LANG==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>SSNT Events Roadmap</title><style>body{margin:0;background:#fff}.wrap{padding:22px 26px}${RMCSS}@page{size:A4 landscape;margin:10mm}@media print{.wrap{padding:0}}</style></head><body><div class="wrap">${tmp.innerHTML}</div><script>window.print&&setTimeout(()=>window.print(),400)<\/script></body></html>`,"text/html",$("#rmM"))}}
+
+$("#bMap").onclick=()=>{document.body.classList.remove("showrep");document.body.classList.add("showmap");location.hash="roadmap";roadmap();scrollTo(0,0)};
 $("#bRep").onclick=()=>{document.body.classList.add("showrep");location.hash="report";report();scrollTo(0,0)};
-const route=()=>{if(location.hash==="#report"){document.body.classList.add("showrep");report()}else document.body.classList.remove("showrep")};
+const route=()=>{document.body.classList.toggle("showrep",location.hash==="#report");document.body.classList.toggle("showmap",location.hash==="#roadmap");if(location.hash==="#report")report();if(location.hash==="#roadmap")roadmap()};
 addEventListener("hashchange",route);route();
 // ---- sign-in ----
 let ME="";try{ME=localStorage.getItem("ssnt-user")||""}catch(e){}
 ME={"Eng. Nihad":"Eng. Nehad","Mr. Isbon":"Mr. Ezbon"}[ME]||ME;
-const ROLE={"Eng. Nehad":"Administrative Director","Mr. Ezbon":"SSNT Secretary"};
+function regUsersAR(){for(const u of US){if(u.nameAr)AR[u.name]=u.nameAr;if(u.roleAr)AR[u.role]=u.roleAr}}
+function saveUsers(){regUsersAR();if(udoc)udoc.set({list:JSON.parse(JSON.stringify(US))}).catch(()=>{});else try{localStorage.setItem("ssnt-users",JSON.stringify(US))}catch(e){}}
+function renderUsers(){regUsersAR();const P=$("#prof");if(!P)return;const cols=["var(--web)","var(--rnc)","var(--t3)","var(--t2)","var(--t4)","var(--t5)"];
+ P.innerHTML=US.map((u,i)=>`<div class="pcw"><button class="pc" data-u="${esc(u.name)}" style="--c:${cols[i%6]}"><i>${esc((u.name.replace(/^(Eng\.|Mr\.|Mrs\.|Ms\.|Dr\.|Prof\.)\s*/,"")[0]||"?").toUpperCase())}</i><div><b>${esc(u.name)}</b><span>${esc(u.role)}</span></div></button>${US.length>1?`<button class="lk urm" data-ui="${i}">Remove</button>`:""}</div>`).join("")}
 function showWho(){document.body.classList.toggle("needlogin",!ME);$("#whoN").innerHTML=ME?`<span>Signed in as</span> <b>${esc(ME)}</b>`:""}
-for(const b of document.querySelectorAll(".pc"))b.onclick=()=>{ME=b.dataset.u;try{localStorage.setItem("ssnt-user",ME)}catch(e){}showWho()};
+renderUsers();
+$("#prof").addEventListener("click",e=>{const r=e.target.closest(".urm");if(r){if(!r.dataset.arm){r.dataset.arm=1;r.textContent="Click again to remove";return}US.splice(+r.dataset.ui,1);saveUsers();renderUsers();return}
+ const b=e.target.closest(".pc");if(!b)return;ME=b.dataset.u;try{localStorage.setItem("ssnt-user",ME)}catch(x){}showWho()});
+$("#uAdd").onclick=()=>{const ne=$("#uNe").value.trim(),na=$("#uNa").value.trim(),re=$("#uRe").value.trim(),ra=$("#uRa").value.trim(),m=$("#uM");
+ if(!ne||!na){m.textContent="Enter the name in English and Arabic.";return}if(US.some(u=>u.name.toLowerCase()===ne.toLowerCase())){m.textContent="This user already exists.";return}
+ US.push({name:ne,nameAr:na,role:re,roleAr:ra||re});saveUsers();renderUsers();for(const id of["uNe","uNa","uRe","uRa"])$("#"+id).value="";m.textContent="";$(".addu").open=false};
 $("#bOut").onclick=()=>{ME="";try{localStorage.removeItem("ssnt-user")}catch(e){}close();showWho()};
 for(const b of document.querySelectorAll(".langb"))b.onclick=()=>{setLang(LANG==="ar"?"en":"ar");if(openId)openA(openId);else if(openDeal)openD(openDeal)};
 showWho();
