@@ -189,6 +189,10 @@ label.f textarea{min-height:70px;resize:vertical}
 <style id="rcss"></style>
 <style>
 .rep,.rmapv{display:none}.showrep .rep,.showmap .rmapv{display:block}.showrep #list,.showrep .legend,.showrep .bar,.showrep #kpis,.showmap #list,.showmap .legend,.showmap .bar,.showmap #kpis{display:none}
+.dbxr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;padding:8px 10px;border-radius:8px;background:#eef4ff;border:1px dashed #9cbcf5}
+.dbxh{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0a3d91;margin-inline-end:4px}.dbi{width:16px;height:16px;flex:none}
+.ck.dbx{min-height:32px;padding:2px 10px;background:#fff;border:1px solid #c9dafb;border-radius:99px;font-size:13.5px;gap:6px}.ck.dbx input{accent-color:#0061fe;width:16px;height:16px}
+.dbxc{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#0a3d91;margin:4px 0 0}.dbxs{display:inline-flex;align-items:center;gap:5px;color:#0a3d91;margin-top:3px}
 .rmo{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:flex-end;background:var(--pan);border-radius:10px;padding:12px 16px;margin:6px 0 8px}.rmo select{min-height:40px}.rmo .rg .ck{min-height:36px}
 .rmwrap{overflow-x:auto;margin-bottom:40px}.rmp{width:1123px;max-width:none;min-height:700px;padding:26px 30px;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.12);margin:0}
 .rep h2{font-size:26px;margin:22px 0 4px}
@@ -405,6 +409,8 @@ const AR={
 "Roadmap":"خارطة الطريق","Download roadmap (printable)":"تنزيل خارطة الطريق (للطباعة)","Year":"السنة","Activity types":"أنواع الأنشطة","Show amounts, invoices and payments":"إظهار المبالغ والفواتير والمدفوعات",
 "Preview: this is exactly what will be printed (A4 landscape).":"معاينة: هذا ما سيُطبع تمامًا (A4 بالعرض).","Activities, dates and sponsors, month by month":"الفعاليات وتواريخها ورعاتها، شهرًا بشهر","Year at a glance":"السنة في لمحة","Total":"الإجمالي",
 "Confirmed":"مؤكد","Invoice sent":"الفاتورة مُرسلة","Paid":"مدفوع","No activities for this selection.":"لا توجد فعاليات لهذا الاختيار.","Activity":"الفعالية",
+"Saved to Dropbox":"محفوظ في Dropbox","Confirmed, signed and paid":"مؤكد، والعقد موقّع، والمبلغ مدفوع","Lecture details":"بيانات المحاضرة","Speakers' CVs":"السير الذاتية للمتحدثين","Speakers' photos":"الصور الشخصية للمتحدثين","Hotel contract":"عقد الفندق","SCEGA approval":"موافقة الهيئة العامة للمعارض","Poster":"البوستر","CME approval":"موافقة الساعات التعليمية","Attendance list":"قائمة الحضور","Honorarium transfer receipt":"إيصال تحويل المكافأة","Sponsorship letter":"خطاب الرعاية","Signed agreement":"العقد الموقّع","Invoice":"الفاتورة",
+"Honorarium amount":"قيمة المكافأة","Currency":"العملة","SAR (Saudi riyal)":"ريال سعودي","USD (US dollar)":"دولار أمريكي","Use USD for international (non-Saudi) speakers and moderators, SAR for everyone else.":"استخدم الدولار الأمريكي للمتحدثين والمحاورين الأجانب (غير السعوديين)، والريال السعودي لغيرهم.",
 "Connect to the Google Sheet":"الربط مع ملف Google Sheet","One-time setup on this device. After this, everything saves and syncs automatically.":"إعداد لمرة واحدة على هذا الجهاز، وبعدها يتم الحفظ والمزامنة تلقائيًا.",
 "Google Apps Script Web app URL":"رابط تطبيق الويب من Google Apps Script","Team password":"كلمة مرور الفريق","The first person to connect chooses it":"أول من يتصل يختارها","Connect":"اتصال","Connecting…":"جارٍ الاتصال…",
 "The URL is the one you copied when you deployed the connector (see the setup guide).":"الرابط هو الذي نسخته عند نشر الموصل (راجع دليل الإعداد).","Mr. Ezbon does not need the URL: send him the invite link from the tracker, and he only types the password.":"لا يحتاج أ. إزبون إلى الرابط: أرسل له رابط الدعوة من الصفحة، ويكتب كلمة المرور فقط.",
@@ -444,6 +450,10 @@ const PAT=[
  [/^sent \((.+)\)$/,m=>`أُرسلت (${m[1]})`],
  [/^Ref\. (.+)$/,m=>`المرجع: ${m[1]}`],
  [/^Generated (\S+) · each day number in “Year at a glance” is coloured by activity type$/,m=>`أُنشئت ${m[1]} · كل رقم يوم في «السنة في لمحة» ملوّن حسب نوع الفعالية`],
+ [/^Dropbox: (\d+) of (\d+) files saved$/,m=>`Dropbox: حُفظ ${m[1]} من ${m[2]} ملفات`],
+ [/^Dropbox: (\d+) of 3 files \(letter, agreement, invoice\)$/,m=>`Dropbox: ${m[1]} من 3 ملفات (الخطاب، العقد، الفاتورة)`],
+ [/^([\d,.]+) (SAR|USD) · (.+)$/,m=>`${m[1]} ${m[2]==="SAR"?"ريال":"دولار"} · ${tc(m[3])}`],
+ [/^([\d,.]+) USD$/,m=>`${m[1]} دولار`],
  [/^(\d{4}) Events Roadmap$/,m=>`خارطة طريق فعاليات ${m[1]}`],
  [/^shared ×(\d+)$/,m=>`مشتركة ×${m[1]}`],
  [/^(\d+) activities$/,m=>`${m[1]} فعاليات`],
@@ -493,7 +503,7 @@ function tc(t){if(!t)return t;if(AR[t]!=null)return AR[t];if(t.startsWith(": "))
  const c=t.match(/^([A-Za-z][A-Za-z /&()-]{0,40}): (.+)$/);if(c&&AR[c[1]]!=null)return AR[c[1]]+": "+tl(c[2]);
  if(t.includes(", "))return tl(t);
  return words(t)}
-function tl(t){return t.split(", ").map(tc).join("، ")}
+function tl(t){if(AR[t]!=null)return AR[t];return t.split(", ").map(tc).join("، ")}
 function tr(s){if(LANG!=="ar"||s==null)return s;const m=String(s).match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+tc(m[2])+m[3]}
 const ORIG=new WeakMap(),LAST=new WeakMap();
 function trNode(n){const cur=n.nodeValue;if(!cur||!cur.trim())return;let en=ORIG.get(n);if(en===undefined||cur!==LAST.get(n)){en=cur;ORIG.set(n,en)}
@@ -533,15 +543,15 @@ const daysTo=s=>Math.round((pd(s)-pd(today()))/864e5);
 const sar=n=>(+n||0).toLocaleString("en")+" SAR";
 const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const SES=[["adult","Adult session"],["pediatric","Pediatric session"]];
-const blankSpk=()=>({name:"",title:"",honorarium:"not",publishOk:"pending"});
+const blankSpk=()=>({name:"",title:"",honorarium:"not",amount:"",cur:"SAR",publishOk:"pending",dbxReceipt:false});
 const hasSes=a=>{const t=tInfo(a.type);return t.format==="physical"&&(t.sessions??(t.name==="RNC"))};
 const blank=(type,date)=>({id:rid("a-"),type,date,endDate:"",time:"",
  info:{title:"",speaker:"",moderator:"",hospital:"",speakers:[blankSpk()]},
  sessions:{adult:{hospital:"",speaker:"",moderator:"",title:""},pediatric:{hospital:"",speaker:"",moderator:"",title:""}},
  hotel:{name:"",emailSent:false,booked:"pending",payment:"not",extra:"no",extraAmount:"",extraPaid:"not"},log:[],
  poster:{ready:false,postedX:false},scega:{applied:false,status:"pending",ref:""},cme:{applied:false,status:"pending",hours:""},
- post:{video:false,publishOk:"pending",youtube:false,x:false,honorarium:"not",honorariumMod:"not",cmeUploaded:false},notes:""});
-const blankD=()=>({id:rid("d-"),company:"",contact:"",email:"",phone:"",amount:"",sent:false,sentDate:"",reply:"pending",confEmail:false,confDate:"",followups:[],agreement:false,invPrepared:false,invSent:false,invNo:"",invDate:"",paid:false,items:[],notes:""});
+ post:{video:false,publishOk:"pending",youtube:false,x:false,honorarium:"not",honorariumMod:"not",modAmount:"",modCur:"SAR",dbxModReceipt:false,cmeUploaded:false},dbx:{},notes:""});
+const blankD=()=>({id:rid("d-"),company:"",contact:"",email:"",phone:"",amount:"",sent:false,sentDate:"",reply:"pending",confEmail:false,confDate:"",followups:[],agreement:false,invPrepared:false,invSent:false,invNo:"",invDate:"",paid:false,items:[],dbx:{},notes:""});
 const fillObj=(a,b)=>{for(const k of Object.keys(b))if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k]))a[k]=Object.assign({},b[k],a[k]||{});else if(a[k]===undefined)a[k]=b[k];return a};
 const fill=a=>{fillObj(a,blank(a.type||"Webinar",a.date||today()));
  for(const[k]of SES)a.sessions[k]=Object.assign({hospital:"",speaker:"",moderator:"",title:""},a.sessions[k]||{});
@@ -729,6 +739,15 @@ const F=(lab,path,type="text",extra="")=>`<label class="f">${lab}<input type="${
 const S=(lab,path,opts)=>`<label class="f">${lab}<select data-p="${path}">${opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></label>`;
 const C=(lab,path)=>`<label class="ck"><input type="checkbox" data-p="${path}">${lab}</label>`;
 const HON=[["not","Not transferred yet"],["pending","Transfer pending"],["done","Transferred"]];
+const CUR=[["SAR","SAR (Saudi riyal)"],["USD","USD (US dollar)"]];
+const money=(v,c)=>v!==""&&v!=null&&!isNaN(+v)?`${(+v).toLocaleString("en")} ${c||"SAR"}`:"";
+const DBXI='<svg class="dbi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5 1 5.8l5 3.2 5-3.2zm12 0-5 3.3 5 3.2 5-3.2zM1 12.2l5 3.3 5-3.3-5-3.2zm17-3.2-5 3.2 5 3.3 5-3.3zM6 16.6l5 3.2 1-.6 1 .6 5-3.2-5-3.2-1 .6-1-.6z" fill="#0061fe"/></svg>';
+const DBX=items=>`<div class="dbxr"><span class="dbxh">${DBXI}Saved to Dropbox</span>${items.map(([lab,path])=>`<label class="ck dbx"><input type="checkbox" data-p="${path}">${lab}</label>`).join("")}</div>`;
+const dbxList=a=>{const w=isV(a),L=[["Lecture details","dbx.lecture"],["Speakers' CVs","dbx.cvs"],["Speakers' photos","dbx.photos"]];
+ if(!w)L.push(["Hotel contract","dbx.hotel"],["SCEGA approval","dbx.scega"]);L.push(["Poster","dbx.poster"],["CME approval","dbx.cme"],["Attendance list","dbx.attendance"]);
+ if(w){a.info.speakers.forEach((x,k)=>L.push(["Honorarium transfer receipt",`info.speakers.${k}.dbxReceipt`]));L.push(["Honorarium transfer receipt","post.dbxModReceipt"])}
+ const v=p=>p.split(".").reduce((o,k)=>o?.[k],a);const sp=dealsOf(a);let n=L.filter(([,p])=>v(p)).length,t=L.length;
+ for(const{d}of sp){t+=3;n+=["letter","contract","invoice"].filter(k=>d.dbx&&d.dbx[k]).length}return{n,t}};
 let sn=0;const stepH=(k,t)=>`<h3><span class="n">${++sn}</span>${t}<em id="em-${k}"></em></h3>`;
 const BADGE={done:"Done",follow:"Follow-up",wait:"Pending",todo:"To do",na:""};
 function bind(o,onChange,rules){for(const el of document.querySelectorAll("#drawer [data-p]")){const v=el.dataset.p.split(".").reduce((x,k)=>x?.[k],o);if(el.type==="checkbox")el.checked=!!v;else el.value=v??"";
@@ -737,13 +756,13 @@ const setV=(p,v)=>{const e=document.querySelector(`#drawer [data-p="${p}"]`);if(
 
 const upd=o=>{if(!o.updatedBy||!o.updated)return"";const t=new Date(o.updated);return`<p style="font-size:12px;color:var(--mut);margin:2px 0 0">Last updated by ${esc(o.updatedBy)}, ${t.getDate()} ${MON[t.getMonth()].slice(0,3)} ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}</p>`};
 // ---- activity drawer ----
-function head(a){if(!a.id||!$("#dhh"))return;const s=status(a),d=pd(a.date);$("#dhh").innerHTML=`<h2>${esc(a.type)}, ${hasEnd(a)?aDate(a)+" "+d.getFullYear():d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()}</h2><p class="nx ${s.st}">Next: ${esc(s.nx)}</p>${upd(a)}`;
+function head(a){if(!a.id||!$("#dhh"))return;const s=status(a),d=pd(a.date);const dx=dbxList(a);$("#dhh").innerHTML=`<h2>${esc(a.type)}, ${hasEnd(a)?aDate(a)+" "+d.getFullYear():d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()}</h2><p class="nx ${s.st}">Next: ${esc(s.nx)}</p>${upd(a)}<p class="dbxc">${DBXI}<span>Dropbox: ${dx.n} of ${dx.t} files saved</span></p>`;
  s.steps.forEach(x=>{const e=document.getElementById("em-"+x.k);if(e){e.className=x.st==="todo"?"":x.st;e.textContent=BADGE[x.st]}});
  const sl=$("#spL");if(sl)sl.innerHTML=spCards(a);const ag=$("#agL");if(ag)ag.innerHTML=agLines(a)}
 function spCards(a){const sp=dealsOf(a);if(!sp.length)return`<p class="hint">No sponsor linked yet.</p>`;
  return sp.map(({d,role})=>{const ds=dealStatus(d),others=d.items.length-1;return`<div class="spc ${role}"><div><b>${esc(d.company)||"Unnamed sponsor"}</b> <select class="rlS" data-rl="${esc(d.id)}"><option value="talk" ${role==="talk"?"selected":""}>Gives the talk</option><option value="logo" ${role!=="talk"?"selected":""}>Logo only</option></select><br><small>${d.amount?sar(d.amount):"Amount not set"}${others?` · package covering ${d.items.length} activities`:""}</small><br><span class="nx ${ds.st}" style="font-size:13px">${esc(ds.st==="done"?"Confirmed, agreement signed, paid":ds.nx)}</span></div><div class="spb"><button class="btn" data-deal="${esc(d.id)}">Open</button><button class="btn rmv" data-rm="${esc(d.id)}" title="${others?"Remove this sponsor from this activity only":"Delete this sponsor"}">Remove</button></div></div>`}).join("")}
 function agLines(a){const sp=dealsOf(a);if(!sp.length)return`<p class="hint">Appears once a sponsor is linked.</p>`;
- return`<ul class="fu">`+sp.map(({d})=>`<li><b>${esc(d.company)||"Unnamed"}</b>Agreement ${d.agreement?"signed":"not signed"} · invoice ${d.invSent?"sent":d.invPrepared?"prepared, not sent":"not prepared"} · ${d.paid?"amount transferred":"not transferred yet"}</li>`).join("")+`</ul><p class="hint">Tick these inside each sponsor's deal (Open).</p>`}
+ return`<ul class="fu">`+sp.map(({d})=>`<li><b>${esc(d.company)||"Unnamed"}</b>Agreement ${d.agreement?"signed":"not signed"} · invoice ${d.invSent?"sent":d.invPrepared?"prepared, not sent":"not prepared"} · ${d.paid?"amount transferred":"not transferred yet"}<br><small class="dbxs">${DBXI}<span>Dropbox: ${["letter","contract","invoice"].filter(k=>d.dbx&&d.dbx[k]).length} of 3 files (letter, agreement, invoice)</span></small></li>`).join("")+`</ul><p class="hint">Tick these inside each sponsor's deal (Open).</p>`}
 function openA(id){const a=actOf(id);if(!a)return;openId=id;openDeal=null;sn=0;const isW=isV(a);const topts=TY.map(t=>[esc(t.name),esc(t.full||t.name)]);if(!TY.some(t=>t.name===a.type))topts.push([esc(a.type),esc(a.type)]);
  const linkable=D.filter(d=>!d.items.some(i=>i.aid===a.id));
  $("#drawer").innerHTML=`<div class="dh"><div id="dhh"></div><button class="x" id="cls" aria-label="Close">×</button></div><div class="db">
@@ -758,15 +777,17 @@ function openA(id){const a=actOf(id);if(!a)return;openId=id;openDeal=null;sn=0;c
   <h4 class="sh">Speakers</h4>${a.info.speakers.map((x,k)=>`<div class="spk"><span class="n">${k+1}</span><div class="g2">${F("Speaker name",`info.speakers.${k}.name`)}${F("Talk title (optional)",`info.speakers.${k}.title`)}</div>${a.info.speakers.length>1?`<button class="btn" data-rs="${k}" aria-label="Remove speaker">×</button>`:"<span></span>"}</div>`).join("")}
   <button class="btn" id="addSpk">+ Add speaker</button>`
  :hasSes(a)?SES.map(([k,l])=>`<h4 class="sh">${l}</h4><div class="g2">${F("Hospital",`sessions.${k}.hospital`)}${F("Topic (optional)",`sessions.${k}.title`)}${F("Speaker",`sessions.${k}.speaker`)}${F("Moderator",`sessions.${k}.moderator`)}</div>`).join("")
- :`<div class="g2">${F("Hospital / venue name","info.hospital")+F("Title / theme (optional)","info.title")+F("Speaker (optional)","info.speaker")+F("Moderator (optional)","info.moderator")}</div>`}</div>
+ :`<div class="g2">${F("Hospital / venue name","info.hospital")+F("Title / theme (optional)","info.title")+F("Speaker (optional)","info.speaker")+F("Moderator (optional)","info.moderator")}</div>`}
+ ${DBX([["Lecture details","dbx.lecture"],["Speakers' CVs","dbx.cvs"],["Speakers' photos","dbx.photos"]])}</div>
  ${isW?"":`<div class="step">${stepH("Hotel","Hotel booking")}<div class="g2">${F("Hotel name","hotel.name","text",'list="hotels"')}<datalist id="hotels"><option value="Crowne Plaza RDC Hotel"></option></datalist>${S("Hotel reply","hotel.booked",[["pending","Waiting for reply"],["proposal","Yes, replied with proposal"],["yes","Booked / confirmed"],["no","Not available"]])}</div>${C("Booking email sent to hotel","hotel.emailSent")}${S("Payment to hotel","hotel.payment",[["not","Not transferred yet"],["pending","Transfer pending"],["done","Transferred"]])}
- ${S("Extra cost for the hotel restaurant (additional attendees)?","hotel.extra",[["no","No"],["yes","Yes"]])}${a.hotel.extra==="yes"?`<div class="g2">${F("Extra cost amount (SAR)","hotel.extraAmount","number",'min="0" step="100" inputmode="numeric"')}${S("Extra cost transfer to the hotel","hotel.extraPaid",[["not","Not transferred yet"],["pending","Transfer pending"],["done","Transferred"]])}</div>`:""}</div>
- <div class="step">${stepH("SCEGA","SCEGA approval")}${C("Applied for SCEGA approval","scega.applied")}<div class="g2">${S("Approval status","scega.status",[["pending","Pending"],["approved","Approved"],["rejected","Rejected / returned"]])}${F("Reference no. (optional)","scega.ref")}</div></div>`}
- <div class="step">${stepH("Poster","Poster")}${C("Poster designed and ready","poster.ready")}${C("Poster published on X","poster.postedX")}</div>
- <div class="step">${stepH("CME","CME hours (Saudi Commission)")}${C("Applied on the Saudi Commission platform","cme.applied")}<div class="g2">${S("Application status","cme.status",[["pending","Pending"],["approved","Approved"],["rejected","Rejected / returned"]])}${F("CME hours","cme.hours","number",'min="0" step="0.5"')}</div></div>
- ${isW?`<div class="step">${stepH("Close-out","After the event")}${a.info.speakers.map((x,k)=>`<h4 class="sh">${esc(x.name.trim()||"Speaker "+(k+1))}</h4><div class="g2">${S("Honorarium",`info.speakers.${k}.honorarium`,HON)}${S("Approval to publish online",`info.speakers.${k}.publishOk`,[["pending","Not received yet"],["yes","Approved"],["no","Declined: do not publish"]])}</div>`).join("")}
-  <h4 class="sh">${esc(a.info.moderator.trim()||"Moderator")}</h4><div class="g2">${S("Moderator honorarium","post.honorariumMod",HON)}</div>
-  <h4 class="sh">Recording &amp; publishing</h4>${C("Recording received","post.video")}${C("Uploaded to YouTube","post.youtube")}${C("Posted on X","post.x")}</div>`:`<div class="step">${stepH("Close-out","After the event")}${C("CME hours uploaded for attendees on the SCFHS website","post.cmeUploaded")}<p class="hint">Saudi Commission for Health Specialties: upload attendance so attendees receive their CME hours.</p></div>`}
+ ${S("Extra cost for the hotel restaurant (additional attendees)?","hotel.extra",[["no","No"],["yes","Yes"]])}${a.hotel.extra==="yes"?`<div class="g2">${F("Extra cost amount (SAR)","hotel.extraAmount","number",'min="0" step="100" inputmode="numeric"')}${S("Extra cost transfer to the hotel","hotel.extraPaid",[["not","Not transferred yet"],["pending","Transfer pending"],["done","Transferred"]])}</div>`:""}${DBX([["Hotel contract","dbx.hotel"]])}</div>
+ <div class="step">${stepH("SCEGA","SCEGA approval")}${C("Applied for SCEGA approval","scega.applied")}<div class="g2">${S("Approval status","scega.status",[["pending","Pending"],["approved","Approved"],["rejected","Rejected / returned"]])}${F("Reference no. (optional)","scega.ref")}</div>${DBX([["SCEGA approval","dbx.scega"]])}</div>`}
+ <div class="step">${stepH("Poster","Poster")}${C("Poster designed and ready","poster.ready")}${C("Poster published on X","poster.postedX")}${DBX([["Poster","dbx.poster"]])}</div>
+ <div class="step">${stepH("CME","CME hours (Saudi Commission)")}${C("Applied on the Saudi Commission platform","cme.applied")}<div class="g2">${S("Application status","cme.status",[["pending","Pending"],["approved","Approved"],["rejected","Rejected / returned"]])}${F("CME hours","cme.hours","number",'min="0" step="0.5"')}</div>${DBX([["CME approval","dbx.cme"]])}</div>
+ ${isW?`<div class="step">${stepH("Close-out","After the event")}${a.info.speakers.map((x,k)=>`<h4 class="sh">${esc(x.name.trim()||"Speaker "+(k+1))}</h4><div class="g2">${F("Honorarium amount",`info.speakers.${k}.amount`,"number",'min="0" step="100" inputmode="numeric"')}${S("Currency",`info.speakers.${k}.cur`,CUR)}${S("Honorarium",`info.speakers.${k}.honorarium`,HON)}${S("Approval to publish online",`info.speakers.${k}.publishOk`,[["pending","Not received yet"],["yes","Approved"],["no","Declined: do not publish"]])}</div>${DBX([["Honorarium transfer receipt",`info.speakers.${k}.dbxReceipt`]])}`).join("")}
+  <h4 class="sh">${esc(a.info.moderator.trim()||"Moderator")}</h4><div class="g2">${F("Honorarium amount","post.modAmount","number",'min="0" step="100" inputmode="numeric"')}${S("Currency","post.modCur",CUR)}${S("Moderator honorarium","post.honorariumMod",HON)}</div>${DBX([["Honorarium transfer receipt","post.dbxModReceipt"]])}
+  <p class="hint">Use USD for international (non-Saudi) speakers and moderators, SAR for everyone else.</p>
+  <h4 class="sh">Recording &amp; publishing</h4>${C("Recording received","post.video")}${C("Uploaded to YouTube","post.youtube")}${C("Posted on X","post.x")}${DBX([["Attendance list","dbx.attendance"]])}</div>`:`<div class="step">${stepH("Close-out","After the event")}${C("CME hours uploaded for attendees on the SCFHS website","post.cmeUploaded")}<p class="hint">Saudi Commission for Health Specialties: upload attendance so attendees receive their CME hours.</p>${DBX([["Attendance list","dbx.attendance"]])}</div>`}
  <div class="step"><h3>Follow-up notes</h3><ul class="fu nlog" id="nlog"></ul><div class="addfu"><input id="nT" placeholder="Add a follow-up note…"><button class="btn" id="nB">Add note</button></div>
   <label class="f" style="margin-top:12px">General notes<textarea data-p="notes"></textarea></label></div>
  <button class="btn del" id="del">Delete activity</button></div>`;
@@ -821,10 +842,10 @@ function openD(id,ret){const d=D.find(x=>x.id===id);if(!d)return;openDeal=id;ope
  <div class="step">${stepH("d0","Proposal & confirmation")}${F("Proposal sent on","sentDate","date")}
   ${C("Proposal letter sent","sent")}${S("Sponsor reply","reply",[["pending","No reply yet"],["confirmed","Confirmed"],["declined","Declined"]])}
   ${C("Confirmation email received from sponsor","confEmail")}${F("Confirmation email date","confDate","date")}
-  <p class="hint" id="spH"></p><ul class="fu" id="fu"></ul><div class="addfu"><input id="fuT" placeholder="Follow-up note, e.g. called, will reply Sunday"><button class="btn" id="fuB">Log follow-up</button></div></div>
+  <p class="hint" id="spH"></p><ul class="fu" id="fu"></ul><div class="addfu"><input id="fuT" placeholder="Follow-up note, e.g. called, will reply Sunday"><button class="btn" id="fuB">Log follow-up</button></div>${DBX([["Sponsorship letter","dbx.letter"]])}</div>
  <div class="step">${stepH("d1","Agreement, invoice & payment")}${C("Sponsorship agreement signed","agreement")}
   ${C("Invoice prepared","invPrepared")}<div class="g2">${F("Invoice no. (optional)","invNo")}${F("Invoice sent on","invDate","date")}</div>
-  ${C("Invoice sent to sponsor","invSent")}${C("Sponsor transferred the sponsorship amount","paid")}</div>
+  ${C("Invoice sent to sponsor","invSent")}${C("Sponsor transferred the sponsorship amount","paid")}${DBX([["Signed agreement","dbx.contract"],["Invoice","dbx.invoice"]])}</div>
  <div class="step"><label class="f">Notes<textarea data-p="notes"></textarea></label></div>
  <button class="btn del" id="del">Delete this sponsor deal</button></div>`;
  const fuR=()=>{$("#fu").innerHTML=d.followups.map(f=>`<li><b>${esc(f.date)}</b>${esc(f.note)}</li>`).join("");$("#spH").textContent=d.confEmail?"Confirmation email received: next, sign the agreement.":d.reply==="confirmed"?"Confirmed verbally: ask for the confirmation email.":d.sent?"Not confirmed yet: log each follow-up below.":"";$("#spH").className="hint"+(d.sent&&!d.confEmail?" red":"")};
@@ -962,8 +983,8 @@ function checks(a){const sp=dealsOf(a),isW=isV(a),ses=hasSes(a),out=[],P=(k,q,ok
   P("hotelPay","Hotel payment transferred?",h.payment==="done",h.payment==="pending"?"Transfer pending":"");
   if(h.extra==="yes")P("hotelExtra","Extra cost for the hotel restaurant transferred?",h.extraPaid==="done",[h.extraAmount?sar(h.extraAmount):"",h.extraPaid==="pending"?"Transfer pending":""].filter(Boolean).join(" · "));
   P("scega","SCEGA approval obtained?",a.scega.status==="approved",a.scega.status==="approved"?(a.scega.ref?"Ref. "+a.scega.ref:""):a.scega.applied?"Applied, waiting":"")}
- if(isW){a.info.speakers.forEach((x,k)=>P("honSpk",`Speaker honorarium transferred — ${x.name.trim()||"Speaker "+(k+1)}?`,x.honorarium==="done",x.honorarium==="pending"?"Transfer pending":""));
-  P("honMod",`Moderator honorarium transferred — ${a.info.moderator.trim()||"Moderator"}?`,a.post.honorariumMod==="done",a.post.honorariumMod==="pending"?"Transfer pending":"");
+ if(isW){a.info.speakers.forEach((x,k)=>P("honSpk",`Speaker honorarium transferred — ${x.name.trim()||"Speaker "+(k+1)}?`,x.honorarium==="done",[money(x.amount,x.cur),x.honorarium==="pending"?"Transfer pending":""].filter(Boolean).join(" · ")));
+  P("honMod",`Moderator honorarium transferred — ${a.info.moderator.trim()||"Moderator"}?`,a.post.honorariumMod==="done",[money(a.post.modAmount,a.post.modCur),a.post.honorariumMod==="pending"?"Transfer pending":""].filter(Boolean).join(" · "));
   P("youtube","Lecture uploaded to the SSNT YouTube channel?",!!a.post.youtube,a.info.speakers.some(x=>x.publishOk==="no")?"Speaker declined online publishing":"")}
  if(!isW&&!ses)P("contract","Contract signed with the sponsor?",all(d=>d.agreement),per(d=>d.agreement));
  if(isW){const i=a.info,miss=[];if(!i.title.trim())miss.push("lecture title");if(!spkNames(a).length||i.speakers.some(x=>!x.name.trim()))miss.push("speaker");if(!i.moderator.trim())miss.push("moderator");
@@ -1017,7 +1038,7 @@ function report(){
   const shut=()=>{w.remove();document.body.style.overflow=""};$("#pvx").onclick=shut;$("#pvdl").onclick=()=>{$("#dl").click()};w.addEventListener("click",e=>{if(e.target===w)shut()})};
  $("#dl").onclick=()=>{const tmp=printBody();dl(`SSNT Activities Report ${today()}.html`,`<!DOCTYPE html><html lang="${LANG}" dir="${LANG==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>SSNT Activities Report</title><style>body{margin:0;background:#fff}.rpt{padding:24px 28px;max-width:900px;margin:0 auto}${RCSS}@page{size:A4 portrait;margin:12mm}@media print{.rpt{padding:0}}</style></head><body><div class="rpt">${tmp.innerHTML}</div><script>window.print&&setTimeout(()=>window.print(),400)<\/script></body></html>`,"text/html")};
  $("#csv").onclick=()=>{const H=["Date","End date","Type","Format","Talk sponsor","Logo sponsors","Title","Speakers","Moderator","Hospital / venue","Adult hospital","Adult speaker","Adult moderator","Pediatric hospital","Pediatric speaker","Pediatric moderator","Hotel","Hotel email sent","Hotel booked","Hotel payment","Extra restaurant cost","Extra cost amount","Extra cost transfer","SCEGA applied","SCEGA status","Poster ready","Poster on X","CME applied","CME status","CME hours","CME uploaded for attendees (SCFHS)","Speaker honorarium","Moderator honorarium","Recording","Speaker approval to publish","YouTube","X","Status","Next action"];
-  const rows=reportData().map(({a,s})=>{const sp=dealsOf(a),ph=!isV(a);return[a.date,hasEnd(a)?a.endDate:"",a.type,ph?"Physical":"Virtual",sp.filter(x=>x.role==="talk").map(x=>x.d.company).join("; "),sp.filter(x=>x.role!=="talk").map(x=>x.d.company).join("; "),a.info.title,isV(a)?spkNames(a).join("; "):a.info.speaker,a.info.moderator,hasSes(a)?"":a.info.hospital,...(hasSes(a)?SES.flatMap(([k])=>[a.sessions[k].hospital,a.sessions[k].speaker,a.sessions[k].moderator]):["","","","","",""]),ph?a.hotel.name:"",ph?(a.hotel.emailSent?"Yes":"No"):"",ph?a.hotel.booked:"",ph?a.hotel.payment:"",ph?a.hotel.extra:"",ph?a.hotel.extraAmount:"",ph?a.hotel.extraPaid:"",ph?(a.scega.applied?"Yes":"No"):"",ph?a.scega.status:"",a.poster.ready?"Yes":"No",a.poster.postedX?"Yes":"No",a.cme.applied?"Yes":"No",a.cme.status,a.cme.hours,ph?(a.post.cmeUploaded?"Yes":"No"):"",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+x.honorarium).join("; "),ph?"":a.post.honorariumMod,ph?"":a.post.video?"Yes":"No",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+x.publishOk).join("; "),ph?"":a.post.youtube?"Yes":"No",ph?"":a.post.x?"Yes":"No",s.st,s.nx].map(q2).join(",")});
+  const rows=reportData().map(({a,s})=>{const sp=dealsOf(a),ph=!isV(a);return[a.date,hasEnd(a)?a.endDate:"",a.type,ph?"Physical":"Virtual",sp.filter(x=>x.role==="talk").map(x=>x.d.company).join("; "),sp.filter(x=>x.role!=="talk").map(x=>x.d.company).join("; "),a.info.title,isV(a)?spkNames(a).join("; "):a.info.speaker,a.info.moderator,hasSes(a)?"":a.info.hospital,...(hasSes(a)?SES.flatMap(([k])=>[a.sessions[k].hospital,a.sessions[k].speaker,a.sessions[k].moderator]):["","","","","",""]),ph?a.hotel.name:"",ph?(a.hotel.emailSent?"Yes":"No"):"",ph?a.hotel.booked:"",ph?a.hotel.payment:"",ph?a.hotel.extra:"",ph?a.hotel.extraAmount:"",ph?a.hotel.extraPaid:"",ph?(a.scega.applied?"Yes":"No"):"",ph?a.scega.status:"",a.poster.ready?"Yes":"No",a.poster.postedX?"Yes":"No",a.cme.applied?"Yes":"No",a.cme.status,a.cme.hours,ph?(a.post.cmeUploaded?"Yes":"No"):"",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+[money(x.amount,x.cur),x.honorarium].filter(Boolean).join(" ")).join("; "),ph?"":[money(a.post.modAmount,a.post.modCur),a.post.honorariumMod].filter(Boolean).join(" "),ph?"":a.post.video?"Yes":"No",ph?"":a.info.speakers.map(x=>(x.name||"speaker")+": "+x.publishOk).join("; "),ph?"":a.post.youtube?"Yes":"No",ph?"":a.post.x?"Yes":"No",s.st,s.nx].map(q2).join(",")});
   dl(`SSNT Activities ${today()}.csv`,"﻿"+[H.map(q2).join(","),...rows].join("\r\n"),"text/csv")};
  $("#csv2").onclick=()=>{const H=["Sponsor","Contact","Email","Mobile","Amount SAR","Activities (role)","Proposal sent","Sent on","Reply","Confirmation email","Confirmation date","Follow-ups","Agreement signed","Invoice prepared","Invoice no.","Invoice sent","Invoice sent on","Amount transferred","Status","Next action"];
   const rows=D.map(d=>{const s=dealStatus(d);return[d.company,d.contact,d.email,d.phone,d.amount,d.items.map(i=>{const a=actOf(i.aid);return a?`${a.date} ${a.type} (${i.role})`:""}).filter(Boolean).join("; "),d.sent?"Yes":"No",d.sentDate,d.reply,d.confEmail?"Yes":"No",d.confDate,d.followups.length,d.agreement?"Yes":"No",d.invPrepared?"Yes":"No",d.invNo,d.invSent?"Yes":"No",d.invDate,d.paid?"Yes":"No",s.st,s.nx].map(q2).join(",")});
